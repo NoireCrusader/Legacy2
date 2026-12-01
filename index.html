@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Terabithia – Belajar Bahasa Indonesia</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fcfcfa;--ink:#262a35;--mut:#656b7a;--rule:#d5e3f1;--red:#d9322c;--sun:#f2a516;--card:#fff;--hi:#fff3a8;--ok:#1f8a5b;--bad:#c4302b;--edge:#e4e7ee}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#1c1f27;--ink:#eef0f5;--mut:#a3a9b8;--rule:#2b3646;--red:#ff6f68;--sun:#ffc247;--card:#252934;--hi:#5a4f12;--ok:#4cc08a;--bad:#ff7d77;--edge:#363b49}}
+:root[data-theme="dark"]{--paper:#1c1f27;--ink:#eef0f5;--mut:#a3a9b8;--rule:#2b3646;--red:#ff6f68;--sun:#ffc247;--card:#252934;--hi:#5a4f12;--ok:#4cc08a;--bad:#ff7d77;--edge:#363b49}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background-color:var(--paper);color:var(--ink);font:400 1rem/1.7rem "Nunito",system-ui,sans-serif;background-image:repeating-linear-gradient(to bottom,transparent 0 1.65rem,var(--rule) 1.65rem 1.7rem);min-height:100vh}
+body::before{content:"";position:fixed;left:clamp(14px,5vw,64px);top:0;bottom:0;width:2px;background:var(--red);opacity:.55;pointer-events:none}
+.wrap{max-width:880px;margin:0 auto;padding:1.7rem 1rem 3.4rem clamp(30px,8vw,92px)}
+h1,h2,h3{font-family:"Caveat","Segoe Print",cursive;font-weight:700;line-height:1.1;margin:0}
+h1{font-size:clamp(2.8rem,9vw,4.2rem);color:var(--red);display:flex;align-items:center;gap:.5rem}
+h2{font-size:2.1rem;margin-bottom:.4rem}h3{font-size:1.5rem}
+p{margin:0 0 1.7rem}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.sub{color:var(--mut);margin:0 0 1.7rem}
+.card{background:var(--card);border:1.5px solid var(--edge);border-radius:6px 14px 8px 14px;padding:1.2rem;margin-bottom:1.7rem}
+.card p{margin:.3rem 0 .8rem}
+.btn{background:var(--red);color:#fff;border:0;border-radius:999px;padding:.35rem 1.3rem;font-weight:800}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--edge)}
+.hide{display:none!important}
+.hav{width:50px;height:50px;padding:0;border-radius:50%;background:var(--card);border:2px solid var(--edge);display:grid;place-items:center;overflow:hidden}
+.avc{text-align:center}.avc canvas{display:block;margin:0 auto .3rem}.avc h3{font-size:1.7rem}
+.login{max-width:420px;margin:5vh auto 0}
+.tabs{display:flex;gap:.5rem;margin-bottom:1.2rem}
+.tab{background:none;border:0;border-bottom:3px solid transparent;font-family:"Caveat",cursive;font-size:1.7rem;font-weight:700;padding:0 .5rem;color:var(--mut)}
+.tab[aria-selected="true"]{color:var(--red);border-color:var(--red)}
+label{display:block;font-weight:800;font-size:.9rem}
+input{width:100%;background:var(--paper);border:1.5px solid var(--edge);border-radius:8px;padding:.35rem .7rem;margin-bottom:.9rem}
+.msg{min-height:1.7rem;color:var(--bad);font-weight:600;margin:0 0 .4rem}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;margin-bottom:1.7rem}
+.who{display:flex;align-items:center;gap:.6rem;font-weight:800;flex-wrap:wrap}
+.chip{background:var(--hi);border-radius:999px;padding:0 .8rem}
+nav{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1.7rem}
+nav button{background:var(--card);border:1.5px solid var(--edge);border-radius:999px;padding:.2rem 1rem;font-weight:800}
+nav button[aria-selected="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.7rem 1rem;margin-bottom:1.7rem}
+.grid .card{margin:0}
+.eg{background:var(--hi);padding:0 .3rem;border-radius:3px;font-weight:600}
+.ng{color:var(--bad);text-decoration:line-through}.bd{color:var(--bad);font-weight:800}
+.gd{color:var(--ok);font-weight:800}
+.ex{font-size:.95rem;line-height:1.5rem}
+.flip{text-align:left;width:100%;background:var(--card);border:1.5px solid var(--edge);border-radius:6px 14px 8px 14px;padding:1rem;min-height:8.5rem}
+.flip b{font-family:"Caveat",cursive;font-size:1.9rem;color:var(--red);display:block;line-height:1.2}
+.flip small{color:var(--mut)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:380px}
+th,td{text-align:left;padding:.1rem .7rem;border-bottom:1px solid var(--edge)}
+th{font-family:"Caveat",cursive;font-size:1.4rem}
+tr.me{background:var(--hi);font-weight:800}
+ul{margin:.3rem 0 0;padding-left:1.2rem}
+.q{font-weight:800;font-size:1.15rem;margin:.4rem 0 .8rem}
+.opts{display:flex;gap:.7rem;flex-wrap:wrap;margin-bottom:.8rem}
+.opt{flex:1 1 150px;background:var(--paper);border:2px solid var(--edge);border-radius:10px;padding:.4rem .6rem;font-weight:800;text-align:left}
+.opt.ok{border-color:var(--ok);color:var(--ok)}.opt.no{border-color:var(--bad);color:var(--bad)}
+.score{font-family:"Caveat",cursive;font-size:3.4rem;color:var(--red);line-height:1.2}
+.bar{height:8px;background:var(--edge);border-radius:9px;overflow:hidden;margin-bottom:.4rem}
+.bar i{display:block;height:100%;background:var(--sun)}
+.xp{margin:.35rem 0;padding:.35rem .7rem;border:1.5px solid var(--edge);border-radius:10px;font-size:.92rem;line-height:1.35rem}.xp.ok{border-color:var(--ok)}.xp.no{border-color:var(--bad)}
+.dt{margin:.3rem 0 .6rem;padding:.5rem .8rem;background:var(--hi);border-radius:10px;font-size:.93rem;line-height:1.45rem}.dt p{margin:.2rem 0!important}
+
+/* ===== Tampilan baru per materi ===== */
+.hero{border-radius:18px;padding:1.2rem 1.3rem 1rem;margin-bottom:1.7rem;color:#fff}
+.hk{font:800 .75rem/1 "Nunito",sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.85;margin-bottom:.5rem}
+.hero h2{font-size:2.4rem;margin:0 0 .3rem}.hero p{margin:0 0 .8rem}
+.pl{display:inline-block;margin:0 .4rem .4rem 0;padding:0 .8rem;border-radius:999px;font-weight:800;font-size:.85rem;background:rgba(255,255,255,.22)}
+.h-eyd{background:linear-gradient(135deg,#364fc7,#5f3dc4)}
+.h-kosa{background:linear-gradient(135deg,#a61e4d,#d9480f)}
+.h-baku{background:linear-gradient(135deg,#087f5b,#2b8a3e)}
+.h-baca{background:#1f2e2a;color:#f4f1e6;border:7px solid #8b5e34;box-shadow:inset 0 0 30px #0008}
+.h-baca h2{color:#ffd43b}
+body[data-tab=kosa],body[data-tab=baku],body[data-tab=baca],body[data-tab=game]{background-image:none}
+body[data-tab=kosa]::before,body[data-tab=baku]::before,body[data-tab=baca]::before,body[data-tab=game]::before{display:none}
+body[data-tab=kosa] .wrap,body[data-tab=baku] .wrap,body[data-tab=baca] .wrap,body[data-tab=game] .wrap{padding-left:1rem}
+body[data-tab=kosa]{background-image:radial-gradient(circle at 10% 0,hsl(320 80% 60%/.2),transparent 45%),radial-gradient(circle at 95% 25%,hsl(190 90% 50%/.18),transparent 45%)}
+body[data-tab=baku]{background-image:repeating-linear-gradient(135deg,transparent 0 14px,color-mix(in srgb,var(--ok) 7%,transparent) 14px 16px)}
+/* Ejaan: aturan akordeon */
+.rule{background:var(--card);border:1.5px solid var(--edge);border-left:6px solid #4c6ef5;border-radius:6px 14px 14px 6px;margin-bottom:.8rem}
+.rule summary{cursor:pointer;list-style:none;display:flex;gap:.7rem;align-items:center;padding:.4rem 1rem;font:700 1.55rem/1.2 "Caveat",cursive}
+.rule summary::-webkit-details-marker{display:none}
+.rule summary::after{content:"+";margin-left:auto;font:800 1.4rem "Nunito",sans-serif}.rule[open] summary::after{content:"–"}
+.rule .n{flex:none;width:2rem;height:2rem;border-radius:50%;background:#4c6ef5;color:#fff;display:grid;place-items:center;font:800 .95rem "Nunito",sans-serif}
+.rb{padding:0 1rem .6rem 3.7rem}.rb p{margin:0 0 .8rem}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:.6rem}
+.vs>div{border-radius:10px;padding:.3rem .7rem;font-size:.95rem;line-height:1.4rem}.vs small{display:block;font-size:.85rem}
+.vs .y{background:color-mix(in srgb,var(--ok) 14%,var(--card));border:1.5px solid var(--ok)}
+.vs .x{background:color-mix(in srgb,var(--bad) 12%,var(--card));border:1.5px solid var(--bad)}
+@media(max-width:560px){.vs{grid-template-columns:1fr}.rb{padding-left:1rem}}
+/* Kosa kata: kartu balik 3D */
+.fc{perspective:900px;height:19rem;padding:0;border:0;background:none;text-align:left;width:100%}
+.fi{display:block;position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.fc.on .fi{transform:rotateY(180deg)}
+.ff,.fb{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;padding:1rem;display:flex;flex-direction:column;justify-content:center}
+.ff{background:hsl(var(--h) 62% 36%);color:#fff;align-items:center;text-align:center;box-shadow:0 6px 0 hsl(var(--h) 62% 25%)}
+.ff b{font:700 2.9rem/1 "Caveat",cursive}
+.ff i{font-style:normal;background:rgba(255,255,255,.25);padding:0 .8rem;border-radius:999px;font-size:.8rem;font-weight:800;margin-top:.6rem}
+.fb{background:var(--card);border:3px solid hsl(var(--h) 62% 50%);transform:rotateY(180deg);font-size:.92rem;line-height:1.4rem}
+.fb b{font:700 1.6rem "Caveat",cursive;color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.fi{transition:none}}
+/* Kata baku: adu baku vs tidak baku */
+.tips{display:flex;gap:.7rem;overflow-x:auto;padding:.2rem 0 .8rem;margin-bottom:1rem}
+.tip{flex:0 0 220px;background:var(--card);border:2px dashed var(--ok);border-radius:14px;padding:.5rem .9rem;font-size:.92rem;line-height:1.4rem}
+.tip b{display:block;font:700 1.5rem "Caveat",cursive;color:var(--ok)}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:.9rem}
+.vr{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:.5rem;background:var(--card);border:1.5px solid var(--edge);border-radius:16px;padding:.7rem .8rem}
+.vr .a,.vr .b{border-radius:12px;padding:.2rem .6rem;font-weight:800;font-size:1.1rem;text-align:center}
+.vr .a{background:color-mix(in srgb,var(--ok) 16%,var(--card));color:var(--ok);border:2px solid var(--ok)}
+.vr .b{background:color-mix(in srgb,var(--bad) 12%,var(--card));color:var(--bad);text-decoration:line-through;border:2px solid var(--bad)}
+.vr .m{width:2rem;height:2rem;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font:800 .65rem "Nunito",sans-serif}
+.vr .c{grid-column:1/-1;font-size:.88rem;color:var(--mut);text-align:center;line-height:1.3rem}
+/* Tanda baca: papan tulis */
+.board{background:#1f2e2a;border:8px solid #8b5e34;border-radius:10px;padding:1.1rem;box-shadow:inset 0 0 40px #0008;color:#f4f1e6}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem}
+.ch{border:2px dashed rgba(244,241,230,.6);border-radius:12px;padding:.7rem 1rem}
+.ch .g{float:right;font:700 4.8rem/1 "Caveat",cursive;color:var(--c);margin:-.2rem 0 0 .5rem}
+.ch h3{color:var(--c);font-size:1.7rem}.ch p{margin:.2rem 0 .5rem;font-size:.95rem;line-height:1.45rem}
+.ch b{color:var(--c)}.ex2{clear:both;background:rgba(0,0,0,.28);border-radius:8px;padding:.2rem .6rem}
+/* Game */
+.gwrap{position:relative;border:4px solid var(--ink);border-radius:14px;overflow:hidden;background:#222;touch-action:none}
+#cv{display:block;width:100%;height:auto;aspect-ratio:800/420}
+.ov{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:rgba(20,20,40,.78);color:#fff;padding:1rem}
+.ov h3{font-size:2.6rem;color:#ffd43b}.ov p{margin:.3rem 0 .8rem}.ov .ex{font-size:.9rem;opacity:.85}
+.pad{display:none;gap:.6rem;margin:.6rem 0 1rem;user-select:none}
+.pad button{flex:1;padding:.7rem 0;border-radius:12px;border:2px solid var(--edge);background:var(--card);font-weight:800;touch-action:none}
+@media(pointer:coarse){.pad{display:flex}}
+
+/* ===== Animasi unik tiap materi ===== */
+.hero{position:relative;overflow:hidden}.hero>*:not(.fx){position:relative;z-index:1}
+.fx{position:absolute;inset:0;pointer-events:none;z-index:0}.fx span{position:absolute;font:800 var(--s,1rem) "Nunito",sans-serif;white-space:nowrap;color:#fff}
+/* Ejaan: huruf melayang, kursor mengetik, aturan meluncur masuk */
+.fx-eyd span{bottom:-2rem;font-family:"Caveat",cursive;font-size:calc(var(--s)*2.2);opacity:0;animation:fxRise var(--d) linear var(--dl) infinite}
+@keyframes fxRise{0%{transform:translateY(0) rotate(-18deg);opacity:0}15%{opacity:.32}85%{opacity:.32}100%{transform:translateY(-330px) rotate(18deg);opacity:0}}
+.h-eyd h2::after{content:"|";margin-left:.15em;font-weight:400;animation:fxBlink 1s steps(1) infinite}@keyframes fxBlink{50%{opacity:0}}
+.rule{animation:fxSlideIn .55s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i,0)*80ms)}
+@keyframes fxSlideIn{from{opacity:0;transform:translateX(-40px)}}
+.rule[open] .rb{animation:fxDown .4s ease-out}@keyframes fxDown{from{opacity:0;transform:translateY(-10px)}}
+.rule[open] .n{animation:fxPop .55s cubic-bezier(.3,1.6,.5,1)}@keyframes fxPop{0%{transform:scale(.4) rotate(-90deg)}}
+.vs .y{animation:fxInL .5s .1s backwards}.vs .x{animation:fxInR .5s .2s backwards}
+@keyframes fxInL{from{opacity:0;transform:translateX(-24px)}}@keyframes fxInR{from{opacity:0;transform:translateX(24px)}}
+/* Kosa kata: gelembung kata, kartu muncul memantul, gradien bergerak */
+.fx-kosa span{bottom:-3rem;font-size:var(--s);background:rgba(255,255,255,.17);border:1.5px solid rgba(255,255,255,.35);border-radius:999px;padding:.05rem .8rem;opacity:0;animation:fxRise2 var(--d) ease-in var(--dl) infinite,fxSway 3.2s ease-in-out infinite alternate}
+@keyframes fxRise2{0%{transform:translateY(0) scale(.6);opacity:0}12%{opacity:.75}90%{opacity:.5}100%{transform:translateY(-340px) scale(1.15);opacity:0}}
+@keyframes fxSway{from{translate:-14px 0}to{translate:14px 0}}
+.h-kosa{background-size:200% 200%;animation:fxGrad 9s ease infinite}@keyframes fxGrad{50%{background-position:100% 50%}}
+.grid.anim .fc{animation:fxCard .6s cubic-bezier(.3,1.5,.5,1) backwards;animation-delay:calc(var(--i,0)*45ms)}
+@keyframes fxCard{from{opacity:0;transform:scale(.5) rotate(-8deg) translateY(30px)}}
+.fc{transition:transform .25s}.fc:not(.on):hover{transform:translateY(-6px) rotate(-1.2deg)}
+/* Kata baku: centang berjatuhan, pemindai, kartu VS saling bertabrakan */
+.fx-baku span{top:-2rem;opacity:0;animation:fxDrop var(--d) ease-in var(--dl) infinite}
+@keyframes fxDrop{0%{transform:translateY(0) scale(.5);opacity:0}10%{opacity:.38}80%{opacity:.38}100%{transform:translateY(300px) scale(1.3) rotate(25deg);opacity:0}}
+.h-baku::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.22) 50%,transparent 60%);background-size:250% 100%;animation:fxScan 4s ease-in-out infinite}
+@keyframes fxScan{0%{background-position:150% 0}100%{background-position:-50% 0}}
+.tip{animation:fxBounce .6s cubic-bezier(.3,1.5,.5,1) backwards;animation-delay:calc(var(--i,0)*90ms)}@keyframes fxBounce{from{opacity:0;transform:translateY(40px)}}
+.vgrid.anim .vr{animation:fxUp .5s ease-out backwards;animation-delay:calc(var(--i,0)*50ms)}@keyframes fxUp{from{opacity:0;transform:translateY(24px)}}
+.vgrid.anim .vr .a{animation:fxInL .5s calc(var(--i,0)*50ms + .2s) backwards}.vgrid.anim .vr .b{animation:fxInR .5s calc(var(--i,0)*50ms + .3s) backwards}
+.vgrid.anim .vr .m{animation:fxSpin .6s calc(var(--i,0)*50ms + .25s) backwards}@keyframes fxSpin{from{transform:rotate(-360deg) scale(0)}}
+.vr .b:hover{animation:fxShake .4s}@keyframes fxShake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+/* Tanda baca: kapur di papan tulis, debu kapur, kartu ditulis dari kiri */
+.fx-baca span{font-family:"Caveat",cursive;font-size:calc(var(--s)*3);color:#f4f1e6;opacity:0;animation:fxChalk var(--d) ease-in-out var(--dl) infinite}
+.fx-baca span:nth-child(odd){top:6%}.fx-baca span:nth-child(even){top:50%}
+@keyframes fxChalk{0%,100%{opacity:0;transform:translateY(10px) rotate(-6deg) scale(.8)}20%,80%{opacity:.33}50%{transform:translateY(-8px) rotate(5deg) scale(1)}}
+.h-baca::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,rgba(244,241,230,.35) 1px,transparent 1.5px),radial-gradient(circle,rgba(244,241,230,.2) 1.5px,transparent 2px);background-size:70px 90px,110px 60px;animation:fxDust 14s linear infinite}
+@keyframes fxDust{to{background-position:70px -90px,-110px -60px}}
+.ch{animation:fxWipe .9s ease-out backwards;animation-delay:calc(var(--i,0)*110ms)}@keyframes fxWipe{from{clip-path:inset(0 100% 0 0);opacity:.2}to{clip-path:inset(0 0 0 0)}}
+.ch .g{animation:fxFloat 4s ease-in-out infinite}.ch:hover .g{animation-duration:.8s}@keyframes fxFloat{50%{transform:translateY(-6px) rotate(4deg)}}
+@media(prefers-reduced-motion:reduce){.fx{display:none}.rule,.rule .rb,.rule .n,.vs>div,.fc,.tip,.vr,.vr>div,.ch,.ch .g,.h-kosa,.h-baku::after,.h-baca::before,.h-eyd h2::after{animation:none!important}}
+
+/* ===== SPOK ===== */
+:root{--bS:#4c6ef5;--bP:#e8590c;--bO:#2f9e44;--bPel:#ae3ec9;--bK:#f59f00;--cS:#364fc7;--cP:#b8450a;--cO:#237a35;--cPel:#8a2fa3;--cK:#8a5a00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--cS:#91a7ff;--cP:#ffa06b;--cO:#8ce99a;--cPel:#e599f7;--cK:#ffd43b}}
+:root[data-theme="dark"]{--cS:#91a7ff;--cP:#ffa06b;--cO:#8ce99a;--cPel:#e599f7;--cK:#ffd43b}
+.r-S{--b:var(--bS);--t:var(--cS)}.r-P{--b:var(--bP);--t:var(--cP)}.r-O{--b:var(--bO);--t:var(--cO)}.r-Pel{--b:var(--bPel);--t:var(--cPel)}.r-K{--b:var(--bK);--t:var(--cK)}
+.h-spok{background:linear-gradient(135deg,#1864ab,#7048e8)}
+.fx-spok span{bottom:-2rem;font-size:calc(var(--s)*2);opacity:0;animation:fxRise var(--d) linear var(--dl) infinite}
+.sp{display:inline-flex;flex-direction:column;align-items:center;margin:.15rem .3rem .4rem 0;padding:0 .7rem .1rem;border:2px solid var(--b);border-radius:12px;background:color-mix(in srgb,var(--b) 15%,var(--card));font-weight:800;line-height:1.5rem}
+.sp small{font:800 .66rem/1rem "Nunito",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--t)}
+.mk{border-bottom:3px solid var(--b,var(--sun));background:color-mix(in srgb,var(--b,var(--sun)) 22%,transparent);padding:0 .25rem;border-radius:3px;font-weight:800}
+.c{color:var(--t);font-weight:800}
+.sr{border-left-color:var(--b)}.sr .n{background:var(--b);font-size:.78rem}
+.spl{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem}
+.spb{background:var(--card);border:1.5px solid var(--edge);border-radius:999px;padding:0 .9rem;font-weight:700;font-size:.9rem}
+.spb[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.spe{list-style:none;padding:0;margin:.4rem 0 0}.spe li{margin:.3rem 0;padding:.3rem .7rem;border-left:5px solid var(--b);background:color-mix(in srgb,var(--b) 8%,var(--card));border-radius:4px 10px 10px 4px;font-size:.93rem;line-height:1.45rem}
+ol.stp{list-style:none;padding:0;margin:0 0 1.7rem;counter-reset:s}
+.stp li{counter-increment:s;display:flex;gap:.8rem;margin:.5rem 0;padding:.4rem .9rem;background:var(--card);border:1.5px solid var(--edge);border-radius:12px}
+.stp li::before{content:counter(s);flex:none;width:2rem;height:2rem;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:800;margin-top:.1rem}
+
+/* SPOK: tampilan blueprint gelap */
+body[data-tab=spok]{--paper:#0d1433;--card:#172052;--ink:#eef1ff;--mut:#a9b3e0;--edge:#2d3b80;--rule:#1b2760;--hi:#4a4410;--ok:#4cc08a;--bad:#ff7d77;--cS:#91a7ff;--cP:#ffa06b;--cO:#8ce99a;--cPel:#e599f7;--cK:#ffd43b;background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);background-size:30px 30px}
+body[data-tab=spok]::before{display:none}body[data-tab=spok] .wrap{padding-left:1rem}
+body[data-tab=spok] h2,body[data-tab=spok] h3{font-family:"Nunito",sans-serif;font-weight:800;letter-spacing:-.01em}
+body[data-tab=spok] h3{font-size:1.25rem;margin:.3rem 0}body[data-tab=spok] .hero h2{font-size:2rem}
+body[data-tab=spok] .hero{border-radius:10px;border-bottom:6px solid var(--bK)}
+body[data-tab=spok] .card,body[data-tab=spok] .rule,body[data-tab=spok] .stp li{border-radius:10px;border-bottom:4px solid var(--edge)}
+.seg{display:flex;margin:0 0 1.2rem;border:2px solid var(--edge);border-radius:12px;overflow:hidden}
+.seg button{flex:1;background:var(--card);border:0;padding:.35rem;font-weight:800}.seg button[aria-pressed=true]{background:var(--bK);color:#1a1a1a}
+.lv{background:var(--card);border:2px solid var(--lc);border-radius:12px;margin-bottom:1.2rem;overflow:hidden}
+.lv header{display:flex;gap:.8rem;align-items:center;padding:.5rem 1rem;background:color-mix(in srgb,var(--lc) 28%,var(--card))}
+.lv header .ic{font-size:2rem}.lv header div{flex:1}.lv header p{margin:0;font-size:.88rem;line-height:1.3rem}
+.stg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem;padding:.8rem}
+.sn{display:flex;flex-direction:column;align-items:flex-start;gap:.1rem;background:var(--paper);border:2px solid var(--lc);border-radius:10px;padding:.4rem .7rem;text-align:left;font-weight:700}
+.sn b{background:var(--lc);color:#111;border-radius:50%;width:1.7rem;height:1.7rem;display:grid;place-items:center}.sn em{font-style:normal;color:var(--cK)}
+.sn:disabled{opacity:.45;cursor:not-allowed;border-style:dashed}
+.gh{display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap;margin-bottom:.6rem;font-weight:800}
+.gq{border-top:6px solid var(--lc)}.gq .bar i{background:var(--lc)}
+.tray{min-height:3rem;border:2px dashed var(--edge);border-radius:10px;padding:.3rem .6rem;margin-bottom:.7rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<section id="auth" class="login">
+  <h1><svg width="48" height="48" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="9" fill="var(--sun)"/><path d="M36 22h6M31.9 31.9l4.2 4.2M22 36v6M12.1 31.9l-4.2 4.2M8 22H2M12.1 12.1L7.9 7.9M22 8V2M31.9 12.1l4.2-4.2" stroke="var(--sun)" stroke-width="3" stroke-linecap="round"/></svg>Terabithia</h1>
+  <p class="sub">Terang belajar Bahasa Indonesia: ejaan, kosa kata, kata baku, tanda baca, dan SPOK.</p>
+  <div class="card">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="t-in" aria-selected="true">Masuk</button>
+      <button class="tab" role="tab" id="t-up" aria-selected="false">Daftar</button>
+    </div>
+    <label for="u">Nama pengguna</label><input id="u" autocomplete="username">
+    <label for="p">Kata sandi</label><input id="p" type="password" autocomplete="current-password">
+    <p class="msg" id="msg" role="alert"></p>
+    <button class="btn" id="go">Masuk</button>
+  </div>
+  <p class="sub">Akun disimpan di peramban ini (versi demo). Jangan pakai kata sandi yang kamu pakai di tempat lain.</p>
+</section>
+
+<section id="app" class="hide">
+  <div class="top">
+    <div><h1><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="9" fill="var(--sun)"/><path d="M36 22h6M31.9 31.9l4.2 4.2M22 36v6M12.1 31.9l-4.2 4.2M8 22H2M12.1 12.1L7.9 7.9M22 8V2M31.9 12.1l4.2-4.2" stroke="var(--sun)" stroke-width="3" stroke-linecap="round"/></svg>Terabithia</h1><div class="sub" style="margin:0" id="hi"></div></div>
+    <div class="who"><button class="hav" id="hav" aria-label="Ganti avatar"><canvas id="havc" width="48" height="48"></canvas></button><span class="chip" id="chip"></span><button class="btn alt" id="out">Keluar</button></div>
+  </div>
+  <nav id="nav" role="tablist"></nav>
+  <main id="view"></main>
+</section>
+
+</div>
+<script>
+const $=s=>$d.querySelector(s),$d=document,mem={};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuf=a=>[...a].sort(()=>Math.random()-.5);
+const st={get(k){try{return localStorage.getItem(k)}catch(e){return mem[k]||null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){mem[k]=v}},del(k){try{localStorage.removeItem(k)}catch(e){delete mem[k]}}};
+async function hash(s){try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("mt:"+s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){return btoa(unescape(encodeURIComponent(s)))}}
+const users=()=>{try{return JSON.parse(st.get("kb_users")||"{}")}catch(e){return{}}};
+
+/* ---------- Data ---------- */
+// [judul, aturan, contoh benar, contoh salah]
+const EYD=[
+["Huruf kapital","Dipakai pada awal kalimat, awal petikan langsung, nama orang, nama tempat, bulan, hari, dan nama lembaga. Kata tugas seperti di, ke, dan, yang tidak dikapitalkan di tengah nama.","Kami berlibur ke Bali pada bulan Agustus.","kami berlibur ke bali pada bulan agustus."],
+["Huruf miring","Dipakai untuk judul buku atau majalah, kata asing, dan penegasan. Pada tulisan tangan, gantilah dengan garis bawah.","Hari ini ada <i>meeting</i> di kantor.","Hari ini ada meeting (tanpa dimiringkan)."],
+["Kata depan di, ke, dari","Sebagai kata depan penunjuk tempat, arah, atau asal, ditulis terpisah. Cara mengeceknya: bila diikuti kata tempat, pisahkan.","di rumah, ke pasar, dari sekolah","dirumah, kepasar, darisekolah"],
+["Awalan di-","Sebagai awalan kata kerja pasif, di- ditulis serangkai. Kuncinya: kata sesudahnya kata kerja, bukan tempat.","dibaca, ditulis, dimakan","di baca, di tulis, di makan"],
+["Partikel -lah, -kah, -pun","-lah dan -kah ditulis serangkai. -pun ditulis terpisah, kecuali pada kata seperti meskipun, walaupun, bagaimanapun, dan adapun.","Bacalah. Apakah kamu datang? Meskipun hujan, ia hadir.","Baca lah. Apa kah kamu datang?"],
+["Angka dan bilangan","Bilangan satu atau dua kata ditulis dengan huruf. Angka dipakai untuk ukuran, tanggal, uang, dan nomor. Jangan memulai kalimat dengan angka.","Lima siswa hadir. Rapat pada 5 Mei 2026.","5 siswa hadir."],
+["Singkatan dan akronim","Gelar dan singkatan umum memakai titik. Singkatan lembaga ditulis huruf kapital tanpa titik. Akronim nama diri berhuruf kapital awal.","S.Pd., dst., PBB, Bappenas","SPd, d.s.t., P.B.B."],
+["Kata ulang","Kata ulang ditulis lengkap dengan tanda hubung. Angka 2 (anak2) tidak dipakai dalam tulisan resmi.","buku-buku, anak-anak, sayur-mayur","buku2, bukubuku, anak anak"],
+["Gabungan kata","Kata majemuk umumnya ditulis terpisah. Hanya gabungan yang sudah padu ditulis serangkai, misalnya matahari, kacamata, dan apabila.","rumah sakit, meja makan, matahari","rumahsakit, mejamakan, mata hari"],
+["Kata ganti -ku, -mu, -nya","Kata ganti ku, mu, dan nya ditulis serangkai dengan kata di depannya. Bentuk ku- dan kau- ditulis serangkai dengan kata sesudahnya.","bukuku, rumahmu, kubaca, kauambil","buku ku, rumah mu, ku baca"],
+["Unsur serapan","Kata asing disesuaikan dengan ejaan Indonesia: c menjadi k atau s, ph menjadi f, th menjadi t, q menjadi k, dan huruf y tidak dipakai pada objek dan subjek.","fotografi, teknik, kualitas, objek","photografi, tehnik, kwalitas, obyek"],
+["Awalan dan akhiran","Awalan ber-, me-, ter-, pe-, se- dan akhiran -an, -kan, -i ditulis serangkai dengan kata dasar.","bermain, menulis, terbaca, makanan","ber main, me nulis, ter baca"],
+["Nama ejaan resmi","Ejaan kita berkembang: EYD (1972), lalu PUEBI (2015), lalu Ejaan Bahasa Indonesia edisi 2022. Rujukan terbaik adalah KBBI daring dan situs Badan Bahasa.","",""]];
+
+const ED={
+"Huruf kapital":"Selain awal kalimat dan nama orang, kapital dipakai pada petikan langsung (Ia berkata, “Aku pulang.”), jabatan yang diikuti nama (Presiden Soekarno, tetapi: presiden baru), unsur nama geografi (Pulau Jawa, tetapi: pulau kecil), serta nama bangsa dan bahasa (bahasa Indonesia, suku Jawa). Cara cepat: bila itu nama khusus, pakai kapital; bila sebutan umum, huruf kecil.",
+"Huruf miring":"Huruf miring juga dipakai untuk nama ilmiah (Oryza sativa) dan untuk menegaskan huruf, kata, atau bagian kalimat (Yang benar silakan, bukan silahkan). Kata asing yang sudah diserap ke dalam bahasa Indonesia tidak lagi dimiringkan, misalnya komputer dan internet.",
+"Kata depan di, ke, dari":"Tes mudah: bila kata sesudahnya menunjukkan tempat, arah, atau asal, pisahkan (di sekolah, ke kota, dari Jakarta). Kata tanya ditulis terpisah: di mana, ke mana, dari mana. Pengecualian yang serangkai: kepada, daripada, kemari.",
+"Awalan di-":"Tes mudah: ubah kalimat menjadi aktif. Bila bisa menjadi membaca, menulis, atau memakan, maka di- adalah awalan dan serangkai (dibaca, ditulis, dimakan). Bila kata sesudahnya tempat (di rumah, di meja), itu kata depan dan terpisah.",
+"Partikel -lah, -kah, -pun":"-lah menegaskan perintah atau pernyataan (Duduklah!), -kah menandai tanya (Benarkah itu?). Partikel -pun terpisah bila berarti juga (Satu kali pun ia tidak absen). Serangkai pada kata hubung: adapun, andaipun, ataupun, bagaimanapun, biarpun, kalaupun, kendatipun, maupun, meskipun, sekalipun, sungguhpun, walaupun.",
+"Angka dan bilangan":"Bilangan yang terdiri atas satu atau dua kata ditulis dengan huruf (dua belas, lima puluh); bilangan yang lebih panjang ditulis dengan angka (2.750 siswa). Angka dipakai untuk nomor, tanggal, uang, dan ukuran: 17 Agustus 1945, Rp15.000,00, 3 kg. Ribuan dipisah titik, pecahan desimal memakai koma: 3,5 liter.",
+"Singkatan dan akronim":"Singkatan nama orang, gelar, dan sapaan memakai titik (A.H. Nasution, Dr., Bpk., dll., dsb., dst.). Singkatan lembaga ditulis kapital tanpa titik (PBB, DPR, ATM). Akronim nama diri berhuruf kapital pada awalnya (Bappenas); akronim umum seluruhnya huruf kecil (pemilu, tilang, rudal).",
+"Kata ulang":"Ada tiga jenis: ulang utuh (buku-buku), ulang berimbuhan (tolong-menolong), dan ulang berubah bunyi (sayur-mayur, bolak-balik). Pada judul, setiap unsur diawali kapital (Hati-Hati di Jalan). Tanda hubung wajib; angka 2 hanya untuk catatan pribadi.",
+"Gabungan kata":"Unsur terikat seperti antar-, pasca-, non-, sub-, dan semi- ditulis serangkai (antarkota, pascasarjana, nonformal, subbagian). Jika unsur kedua diawali kapital, pakai tanda hubung: non-Indonesia, pan-Afrika. Gabungan kata yang padu: matahari, kacamata, apabila, bagaimana.",
+"Kata ganti -ku, -mu, -nya":"-ku, -mu, -nya melekat di belakang kata; ku- dan kau- melekat di depan kata kerja (kubaca, kauambil). Waspada gabungan: di rumahmu (di terpisah karena tempat, -mu serangkai) dan dibacakannya (di- serangkai karena kata kerja).",
+"Unsur serapan":"Pola yang sering keluar: -tion menjadi -si (organisasi), -ity menjadi -itas (aktivitas), -ic menjadi -ik (teknik), -ist menjadi -is (artis), -ology menjadi -ologi (biologi). Huruf c sebelum a, o, u menjadi k (kualitas); ph menjadi f (fotografi); th menjadi t (teater); x menjadi ks (eksperimen).",
+"Awalan dan akhiran":"Awalan me- melebur dengan huruf awal kata dasar: k menjadi ng (kupas, mengupas), p menjadi m (pukul, memukul), t menjadi n (tulis, menulis), s menjadi ny (sapu, menyapu). Awalan ber- + kerja menjadi bekerja (huruf r hilang). Imbuhan selalu serangkai dengan kata dasar.",
+"Nama ejaan resmi":"Urutan sejarahnya: Van Ophuijsen (1901), Soewandi atau Ejaan Republik (1947), EYD (1972), PUEBI (2015), lalu Ejaan Bahasa Indonesia (2022). Aturan dasar seperti kapital, di- dan ke-, serta tanda baca tetap berlanjut antarpedoman, jadi materi di sini tetap berlaku."};
+const KD={Gigih:"Lawan kata: putus asa. Menekankan usaha yang berlanjut meski sulit.",Lugas:"Lawan kata: berbelit-belit. Lazim untuk menilai cara bicara atau tulisan.",Santun:"Lawan kata: kasar. Dipakai untuk tutur kata dan sikap.",Cermat:"Lawan kata: ceroboh. Dipakai saat memeriksa atau menghitung.",Fasih:"Lawan kata: gagap. Lazim untuk kemampuan berbahasa.",Arif:"Lawan kata: dungu. Biasanya untuk orang yang berpengalaman dan adil.",Lazim:"Lawan kata: janggal. Untuk hal yang umum terjadi.",Sigap:"Lawan kata: lamban. Menekankan kecepatan saat dibutuhkan.",Tabah:"Lawan kata: rapuh. Dipakai saat menghadapi musibah.",Kudapan:"Bukan makanan utama, misalnya pisang goreng atau kue.",Mutakhir:"Lawan kata: usang. Sering untuk teknologi dan informasi.",Hakikat:"Ejaan baku hakikat, bukan hakekat.",Mahir:"Lawan kata: canggung. Keterampilan yang terlatih.",Rajin:"Lawan kata: malas. Kebiasaan bekerja giat.",Gemar:"Lawan kata: benci. Untuk hobi atau kesukaan.",Lantang:"Lawan kata: lirih. Suara keras dan jelas.",Teguh:"Lawan kata: goyah. Untuk pendirian atau janji.",Bijak:"Lawan kata: gegabah. Keputusan yang dipikirkan masak-masak."};
+const BD={apotek:"Serapan apotheek; akhiran -ek, bukan -ik.",analisis:"Mengikuti analysis; akhiran -is, bukan -a.",aktivitas:"Akhiran -itas (seperti kualitas, kuantitas); tanpa f.",risiko:"Dari risico; huruf k, bukan s.",izin:"Dari Arab izn; ditulis dengan z.",kualitas:"kw- menjadi ku-: kualitas, kuantitas, kuitansi.",objek:"Tanpa y; sama dengan subjek.",nasihat:"Dari nasihah; pakai i, bukan e.",silakan:"Dari sila + -kan; tidak ada h.",saksama:"Vokalnya a: saksama, bukan seksama.",sistem:"Serapan system; akhiran -em.",praktik:"Serapan practice; akhiran -ik.",jadwal:"Dari Arab jadwal; ada huruf w.",hakikat:"Dari haqiqah; ejaan hakikat.",kuitansi:"kw- menjadi ku-, sama dengan kualitas.",atlet:"Serapan athlete; akhiran -et.",hierarki:"Serapan hierarchy; diawali hie-.",konkret:"Serapan concrete; akhiran -et.",subjek:"Tanpa y; sama dengan objek.",teknik:"Serapan technique; tanpa h."};
+const BDT=["Dipakai pada akhir kalimat pernyataan, setelah angka dalam daftar (1.), dan pada singkatan nama orang (A.H. Nasution). Titik juga memisahkan ribuan (Rp15.000). Tidak dipakai pada judul, alamat surat, dan singkatan lembaga.","Dipakai untuk: (1) rincian: apel, jeruk, dan salak; (2) sebelum tetapi, melainkan; (3) setelah anak kalimat di depan induk: Karena hujan, kami pulang; (4) setelah Namun, Jadi, Oleh karena itu; (5) sebelum petikan: Ia berkata, “…”. Tidak dipakai bila anak kalimat berada di belakang induk.","Dipakai setelah kalimat lengkap sebelum rincian: Kami membawa tiga benda: buku, pensil, dan penghapus. Tidak dipakai bila rincian langsung mengikuti kata kerja: Kami membawa buku, pensil, dan penghapus. Juga dipakai pada naskah drama (Ibu: Ayo makan!).","Memisahkan bagian setara dalam kalimat majemuk tanpa kata penghubung, dan rincian panjang yang sudah memakai koma. Huruf sesudahnya tetap kecil. Contoh: Syarat: (a) warga negara Indonesia; (b) sehat jasmani dan rohani; (c) berusia 17 tahun.","Dipakai pada akhir kalimat tanya langsung: Siapa namamu? Pada kalimat tanya tidak langsung, pakai titik: Ia bertanya siapa namamu. Tanda tanya dalam kurung (?) sebaiknya dihindari dalam tulisan resmi.","Dipakai setelah perintah, seruan, atau kata seru: Tolong! Awas! Cukup satu tanda seru; rangkaian (!!!) tidak baku dalam tulisan resmi.","Tanda petik dua mengapit petikan langsung, judul puisi, artikel, atau bab. Tanda petik tunggal dipakai untuk petikan di dalam petikan: Ia berkata, “Dia bilang ‘pulang’.” Titik penutup kalimat berada di dalam tanda petik.","Menyambung kata ulang (anak-anak), kapital dengan imbuhan (se-Indonesia), angka dengan imbuhan (ke-3), dan kata yang terpotong di akhir baris. Jangan tertukar dengan tanda pisah (–) yang lebih panjang untuk rentang, misalnya 2020–2025.","Mengapit keterangan tambahan, singkatan, dan nomor rincian: (1), (a). Jika isi kurung kalimat utuh, titik ada di dalam kurung; jika bukan kalimat utuh, titik berada di luar.","Tiga titik menandai bagian yang dihilangkan dalam kutipan atau ucapan yang terputus. Bila elipsis berada di akhir kalimat, ditambah satu titik penutup menjadi empat titik. Jangan menulis rangkaian titik yang panjang."];
+// [kata, jenis, arti, sinonim, contoh]
+const KOSA=[
+["Gigih","adjektiva","tekun dan tidak mudah menyerah","tekun","Ia gigih belajar sampai larut malam."],
+["Lugas","adjektiva","jelas dan tidak berbelit-belit","terus terang","Jawabannya lugas dan mudah dipahami."],
+["Santun","adjektiva","halus dan baik budi bahasanya","sopan","Anak itu santun kepada orang tua."],
+["Cermat","adjektiva","teliti dan berhati-hati","teliti","Periksa jawabanmu dengan cermat."],
+["Fasih","adjektiva","lancar dan jelas dalam berbicara","lancar","Dia fasih berpidato di depan kelas."],
+["Arif","adjektiva","bijaksana dan berilmu","bijak","Kepala desa itu arif memutuskan perkara."],
+["Lazim","adjektiva","umum dan biasa","biasa","Memberi salam adalah hal yang lazim."],
+["Sigap","adjektiva","cepat dan tangkas bertindak","cekatan","Petugas sigap menolong korban."],
+["Tabah","adjektiva","kuat hati menghadapi cobaan","sabar","Ibu tabah menghadapi musibah itu."],
+["Kudapan","nomina","makanan ringan di luar waktu makan","camilan","Teh hangat disajikan dengan kudapan."],
+["Mutakhir","adjektiva","terbaru dan paling kini","terbaru","Ia memakai teknologi mutakhir."],
+["Hakikat","nomina","inti atau dasar sesuatu","esensi","Hakikat belajar adalah memahami."],
+["Mahir","adjektiva","sangat terampil","terampil","Ia mahir bermain gitar."],
+["Rajin","adjektiva","selalu berusaha giat","tekun","Siswa yang rajin selalu mengerjakan tugas."],
+["Gemar","adjektiva","suka sekali","hobi","Adikku gemar membaca dongeng."],
+["Lantang","adjektiva","nyaring dan jelas suaranya","keras","Ia membaca puisi dengan lantang."],
+["Teguh","adjektiva","kuat pendirian","kukuh","Ia teguh memegang janji."],
+["Bijak","adjektiva","pandai dan berhati-hati","arif","Ibu bijak mengatur uang."]];
+
+// [baku, tidak baku, catatan]
+const BAKU=[["apotek","apotik","serapan Belanda apotheek"],["analisis","analisa","serapan Inggris analysis"],["aktivitas","aktifitas","akhiran -itas, tanpa f"],["risiko","resiko","serapan Belanda risico"],["izin","ijin","dari Arab, memakai z"],["kualitas","kwalitas","kw- menjadi ku-"],["objek","obyek","dari Latin, tanpa y"],["nasihat","nasehat","dari Arab nasihah"],["silakan","silahkan","dari sila + -kan"],["saksama","seksama","baku memakai a"],["sistem","sistim","serapan system, akhir -em"],["praktik","praktek","dari practice, akhir -ik"],["jadwal","jadual","dari Arab jadwal"],["hakikat","hakekat","dari Arab haqiqah"],["kuitansi","kwitansi","kw- menjadi ku-"],["atlet","atlit","dari athlete, akhir -et"],["hierarki","hirarki","dari hierarchy, ada e"],["konkret","kongkrit","dari concrete"],["subjek","subyek","sama seperti objek"],["teknik","tehnik","dari technique, tanpa h"]];
+const XV=["apoteek|apothek","analises|analysis","aktivitis|aktipitas","risico|rizico","isin|idzin","qualitas|kualites","objeck|obiek","nasihad|nasihah","silaken|silakkan","saksema|sakksama","sisthem|sistym","praktic|praktique","jadwil|jatwal","hakiqat|hakikad","kuintansi|kuitanci","athlet|atlett","hierarkhi|hierarkie","konkrit|konkreet","subjeck|subjex","technik|tekhnik"];
+const TIPS=["Serapan Belanda atau Inggris sering berakhiran -ik, -is, -et, -em: praktik, analisis, atlet, sistem.","Awalan kw- diubah menjadi ku-: kualitas, kuitansi.","Huruf y tidak dipakai pada objek dan subjek.","Serapan Arab mengikuti bunyi asal: izin (z), nasihat, hakikat.","Ragu? Cek KBBI daring sebelum menulis."];
+
+// [nama, fungsi, perhatikan, contoh]
+const BACA=[
+["Titik ( . )","Mengakhiri kalimat pernyataan, singkatan, dan memisahkan angka ribuan.","Tidak dipakai di akhir judul atau singkatan lembaga.","Ibu memasak di dapur<b>.</b>"],
+["Koma ( , )","Memisahkan rincian, anak kalimat, dan kata seru.","Dipakai sebelum “tetapi” dan “melainkan”, tidak sebelum “bahwa”.","Aku membeli apel<b>,</b> jeruk<b>,</b> dan pisang."],
+["Titik dua ( : )","Sebelum rincian atau penjelasan setelah kalimat lengkap.","Tidak dipakai bila rincian langsung mengikuti kata kerja.","Bawalah ini<b>:</b> pensil, buku, dan penggaris."],
+["Titik koma ( ; )","Memisahkan bagian kalimat setara yang sudah memuat koma.","Huruf sesudahnya tetap huruf kecil.","Ayah membaca koran<b>;</b> ibu menyiram bunga."],
+["Tanda tanya ( ? )","Mengakhiri kalimat tanya langsung.","Tidak dipakai pada kalimat tanya tidak langsung.","Kapan ujian dimulai<b>?</b>"],
+["Tanda seru ( ! )","Menyatakan perintah, seruan, atau perasaan kuat.","Cukup satu tanda seru, jangan berderet.","Awas, jalanan licin<b>!</b>"],
+["Tanda petik ( “ ” )","Mengapit petikan langsung dan judul karya pendek.","Tanda baca penutup kalimat diletakkan di dalam petikan.","Ia berkata, <b>“</b>Aku pulang<b>.”</b>"],
+["Tanda hubung ( - )","Menyambung kata ulang dan unsur kata.","Berbeda dengan tanda pisah (–) yang lebih panjang.","anak<b>-</b>anak, se<b>-</b>Indonesia"],
+["Tanda kurung ( ( ) )","Mengapit keterangan tambahan atau penjelasan.","Titik tetap di luar kurung bila isinya bukan kalimat utuh.","Badan Bahasa <b>(</b>Kemendikdasmen<b>)</b> menerbitkan KBBI."],
+["Elipsis ( … )","Menandakan bagian dihilangkan atau ucapan terputus.","Cukup tiga titik, tidak lebih.","Jadi, maksudmu<b>…</b>"]];
+
+// [soal, opsi, indeks benar, penjelasan]
+const MQ=[
+["Penulisan yang benar untuk menunjukkan tempat:",["di rumah","dirumah"],0,"Kata depan di ditulis terpisah bila menunjukkan tempat."],
+["Kalimat yang benar:",["Buku itu di baca adik.","Buku itu dibaca adik."],1,"Awalan di- pada kata kerja ditulis serangkai."],
+["Tanda baca akhir: “Kapan kamu pulang_”",["?",".","!"],0,"Kalimat tanya langsung diakhiri tanda tanya."],
+["Kalimat dengan huruf kapital yang benar:",["Kami berlibur ke bali.","Kami berlibur ke Bali."],1,"Nama tempat diawali huruf kapital."],
+["Tanda yang tepat: “Ia membeli apel_ jeruk_ dan salak.”",[",",";",":"],0,"Rincian dipisahkan dengan koma."],
+["Tanda titik dua dipakai untuk:",["sebelum rincian atau penjelasan","mengakhiri kalimat tanya","menyambung kata ulang"],0,"Titik dua hadir setelah kalimat lengkap sebelum rincian."],
+["Penulisan kata ulang yang benar:",["anak-anak","anak2","anak anak"],0,"Kata ulang ditulis lengkap dengan tanda hubung."],
+["Penulisan gelar yang benar:",["S.Pd.","SPd","S Pd"],0,"Gelar akademik memakai titik."],
+["Judul buku dalam tulisan ditandai dengan:",["huruf miring","huruf kapital semua","tanda seru"],0,"Judul buku ditulis dengan huruf miring."],
+["Penulisan partikel yang benar:",["Bacalah","Baca lah"],0,"Partikel -lah ditulis serangkai."],
+["Kalimat yang benar:",["Lima siswa hadir.","5 siswa hadir."],0,"Kalimat tidak dimulai dengan angka."],
+["Ejaan yang berlaku sekarang disebut:",["Ejaan Bahasa Indonesia","Ejaan Van Ophuijsen","Ejaan Soewandi"],0,"Setelah EYD dan PUEBI, kini dipakai Ejaan Bahasa Indonesia edisi 2022."]];
+const MQ_E=[MQ[0],MQ[1],MQ[3],MQ[7],MQ[8],MQ[9],MQ[10],MQ[11],
+["Penulisan yang benar:",["ke pasar","kepasar"],0,"Kata depan ke penunjuk arah ditulis terpisah."],
+["Penulisan yang benar:",["Meskipun hujan, ia hadir.","Meski pun hujan, ia hadir."],0,"Meskipun adalah kata hubung yang ditulis serangkai."],
+["Nama bulan dan hari ditulis dengan huruf awal:",["kapital","kecil"],0,"Nama bulan dan hari diawali huruf kapital, misalnya Agustus dan Senin."],
+["Singkatan lembaga yang benar:",["PBB","P.B.B.","Pbb"],0,"Singkatan nama lembaga ditulis kapital tanpa titik."]],
+MQ_T=[MQ[2],MQ[4],MQ[5],MQ[6],
+["Tanda yang tepat: “Awas, jalanan licin_”",["!","?","."],0,"Perintah atau seruan memakai tanda seru."],
+["Tanda yang tepat: “Ayah membaca koran_ ibu menyiram bunga.”",[";",":","?"],0,"Titik koma memisahkan bagian kalimat yang setara."],
+["Tanda yang tepat: “Bawalah ini_ pensil, buku, dan penggaris.”",[":",";","!"],0,"Titik dua dipakai sebelum rincian setelah kalimat lengkap."],
+["Koma dipakai sebelum kata:",["tetapi","bahwa","sehingga"],0,"Koma dipakai sebelum “tetapi” dan “melainkan”, tidak sebelum “bahwa”."],
+["Tanda yang mengapit petikan langsung adalah:",["tanda petik","tanda kurung","tanda hubung"],0,"Petikan langsung diapit tanda petik."],
+["Elipsis ditulis dengan … titik.",["tiga","dua","lima"],0,"Elipsis cukup tiga titik."],
+["Kalimat “Ia bertanya kapan ujian dimulai_” diakhiri:",[".","?","!"],0,"Kalimat tanya tidak langsung diakhiri titik."],
+["Tanda kurung dipakai untuk:",["mengapit keterangan tambahan","mengakhiri kalimat tanya","memisahkan rincian"],0,"Kurung mengapit keterangan atau penjelasan tambahan."],
+["Tanda yang tepat: “Kami membeli buku_ pensil_ dan penghapus.”",[",",":","!"],0,"Rincian dipisahkan dengan koma."],
+["Kalimat yang benar:",["Ia berkata, “Aku lapar.”","Ia berkata, “Aku lapar”."],0,"Tanda baca akhir petikan langsung ada di dalam tanda petik."],
+["Tanda hubung dipakai pada:",["bermain-main","bermain–main","bermain main"],0,"Kata ulang memakai tanda hubung."],
+["Titik dipakai pada akhir:",["kalimat pernyataan","judul buku","singkatan PBB"],0,"Kalimat pernyataan diakhiri titik; judul dan singkatan lembaga tidak."],
+["Tanda yang tepat: “Wah, indah sekali pemandangannya_”",["!","?",";"],0,"Seruan memakai tanda seru."],
+["Koma dipakai setelah kata penghubung antarkalimat seperti:",["Namun,","Dan","Atau"],0,"Kata seperti namun, jadi, dan oleh karena itu diikuti koma."]];
+
+const NQ_E=[
+["Penulisan yang benar untuk menunjukkan tempat:","di rumah","dirumah~Kata depan di penunjuk tempat harus dipisah.|di-rumah~Tanda hubung tidak dipakai pada kata depan.|d'rumah~Apostrof bukan bagian ejaan baku.","Di sebagai kata depan penunjuk tempat ditulis terpisah."],
+["Kalimat yang benar:","Buku itu dibaca adik.","Buku itu di baca adik.~Di- pada kata kerja pasif harus serangkai.|Buku itu di-baca adik.~Tanda hubung tidak diperlukan.|Buku itu dibaca-adik.~Tanda hubung salah tempat.","Awalan di- pada kata kerja ditulis serangkai: dibaca."],
+["Kalimat dengan huruf kapital yang benar:","Kami berlibur ke Bali pada bulan Agustus.","Kami berlibur ke bali pada bulan agustus.~Nama tempat dan bulan diawali kapital.|kami berlibur ke Bali pada bulan Agustus.~Awal kalimat harus berkapital.|Kami Berlibur Ke Bali Pada Bulan Agustus.~Kata biasa dan kata tugas tidak dikapitalkan.","Kapital dipakai pada awal kalimat, nama tempat, dan nama bulan."],
+["Penulisan partikel yang benar:","Bacalah","Baca lah~Partikel -lah ditulis serangkai.|Baca-lah~Tidak memakai tanda hubung.|Bacala~Partikel yang benar adalah -lah.","Partikel -lah ditulis serangkai dengan kata di depannya."],
+["Kalimat yang benar:","Lima siswa hadir.","5 siswa hadir.~Kalimat tidak dimulai dengan angka.|5 (lima) siswa hadir.~Tetap diawali angka.|Siswa lima hadir.~Susunan kata tidak lazim.","Bilangan di awal kalimat ditulis dengan huruf."],
+["Penulisan yang benar:","Meskipun hujan, ia hadir.","Meski pun hujan, ia hadir.~Meskipun ditulis serangkai.|Meski-pun hujan, ia hadir.~Tidak memakai tanda hubung.|Meskipun hujan ia hadir.~Anak kalimat di depan diikuti koma.","Meskipun termasuk kata hubung yang ditulis serangkai."],
+["Singkatan nama lembaga yang benar:","PBB","P.B.B.~Singkatan lembaga tanpa titik.|Pbb~Semua hurufnya kapital.|pbb~Singkatan lembaga berhuruf kapital.","Singkatan nama lembaga ditulis kapital tanpa titik."],
+["Gelar akademik yang benar:","S.Pd.","SPd~Gelar akademik memakai titik.|S Pd~Gelar tidak dipisah spasi.|s.pd.~Huruf awal gelar kapital.","Gelar akademik ditulis dengan huruf kapital dan titik."],
+["Judul buku dalam tulisan ditandai dengan:","huruf miring","huruf kapital semua~Bukan penanda judul.|tanda seru~Tanda seru bukan penanda judul.|garis bawah ganda~Bukan konvensi ejaan.","Judul buku ditulis dengan huruf miring."],
+["Penulisan kata ulang yang benar:","anak-anak","anak2~Angka 2 tidak dipakai dalam tulisan resmi.|anak anak~Kata ulang perlu tanda hubung.|anakanak~Kata ulang perlu tanda hubung.","Kata ulang ditulis lengkap dengan tanda hubung."],
+["Penulisan kata ganti yang benar:","bukuku","buku ku~Kata ganti -ku ditulis serangkai.|buku-ku~Tanpa tanda hubung.|buku'ku~Apostrof tidak dipakai.","Kata ganti -ku, -mu, dan -nya ditulis serangkai."],
+["Penulisan gabungan kata yang benar:","rumah sakit","rumahsakit~Kata majemuk ditulis terpisah.|rumah-sakit~Tanpa tanda hubung.|rumah_sakit~Garis bawah bukan ejaan.","Kata majemuk umumnya ditulis terpisah."],
+["Penulisan unsur serapan yang benar:","objek","obyek~Huruf y tidak dipakai pada objek.|objeck~Akhiran -ck tidak dipakai.|obyeck~Memuat dua kekeliruan sekaligus.","Serapan dari object menjadi objek, tanpa y."],
+["Nama bulan dan hari diawali dengan:","huruf kapital","huruf kecil~Nama bulan dan hari berkapital.|huruf miring~Miring bukan untuk nama bulan.|angka~Bulan ditulis dengan namanya.","Contoh: Agustus dan Senin."],
+["Ejaan yang berlaku sekarang disebut:","Ejaan Bahasa Indonesia","Ejaan Van Ophuijsen~Ejaan zaman kolonial (1901).|Ejaan Soewandi~Ejaan tahun 1947.|Ejaan Melindo~Rancangan 1959 yang tidak diberlakukan.","Setelah EYD dan PUEBI, kini dipakai Ejaan Bahasa Indonesia edisi 2022."]],
+NQ_T=[
+["Tanda baca akhir: “Kapan kamu pulang_”","?",".~Kalimat tanya langsung memakai tanda tanya.|!~Tanda seru untuk perintah atau seruan.|…~Elipsis menandai ucapan terputus.","Kalimat tanya langsung diakhiri tanda tanya."],
+["Tanda yang tepat: “Ia membeli apel_ jeruk_ dan salak.”",",",";~Titik koma untuk bagian setara yang sudah memuat koma.|:~Titik dua sebelum rincian setelah kalimat lengkap.|.~Titik mengakhiri kalimat.","Rincian dipisahkan dengan koma."],
+["Titik dua dipakai untuk:","sebelum rincian setelah kalimat lengkap","mengakhiri kalimat tanya~Itu tugas tanda tanya.|menyambung kata ulang~Itu tugas tanda hubung.|memisahkan angka ribuan~Itu tugas titik.","Titik dua hadir setelah kalimat lengkap, sebelum rincian."],
+["Koma dipakai sebelum kata:","tetapi","bahwa~Tidak ada koma sebelum bahwa.|sehingga~Umumnya tidak didahului koma.|karena~Umumnya tidak didahului koma bila anak kalimat di belakang.","Koma dipakai sebelum tetapi dan melainkan."],
+["Tanda yang mengapit petikan langsung:","tanda petik","tanda kurung~Mengapit keterangan tambahan.|tanda hubung~Menyambung kata.|garis miring~Bukan penanda petikan.","Petikan langsung diapit tanda petik."],
+["Elipsis terdiri atas berapa titik?","tiga","dua~Dua titik tidak dikenal.|empat~Empat titik dipakai bila elipsis bertemu titik akhir kalimat.|lima~Terlalu banyak.","Elipsis cukup tiga titik."],
+["Kalimat “Ia bertanya kapan ujian dimulai_” diakhiri:",".","?~Ini kalimat tanya tidak langsung.|!~Tidak ada seruan.|…~Tidak ada ucapan yang terputus.","Kalimat tanya tidak langsung diakhiri titik."],
+["Kalimat yang benar:","Ia berkata, “Aku lapar.”","Ia berkata, “Aku lapar”.~Tanda baca penutup ada di dalam petik.|Ia berkata “Aku lapar.”~Perlu koma sebelum petikan.|Ia berkata, “aku lapar.”~Petikan diawali huruf kapital.","Koma sebelum petikan; titik di dalam tanda petik."],
+["Pilih yang memakai tanda hubung dengan benar:","bermain-main","bermain–main~Itu tanda pisah, lebih panjang.|bermain main~Kata ulang perlu tanda hubung.|bermain_main~Garis bawah bukan tanda baca ejaan.","Kata ulang memakai tanda hubung."],
+["Koma dipakai setelah kata penghubung antarkalimat seperti:","Namun,","Dan~Dan tidak diikuti koma.|Atau~Atau tidak diikuti koma.|Karena~Karena tidak diikuti koma.","Namun, jadi, dan oleh karena itu diikuti koma."],
+["Tanda yang tepat: “Wah, indah sekali pemandangannya_”","!","?~Ini bukan pertanyaan.|;~Titik koma bukan penutup kalimat.|:~Titik dua bukan penutup kalimat.","Seruan memakai tanda seru."],
+["Titik koma dipakai untuk:","memisahkan bagian kalimat setara","mengakhiri kalimat tanya~Itu tugas tanda tanya.|mengapit petikan~Itu tugas tanda petik.|menyambung kata ulang~Itu tugas tanda hubung.","Titik koma memisahkan bagian setara yang sudah memuat koma."]];
+function pool(){
+  const P=(L,c)=>L.map(([q,r,w,e])=>({q,c,e,o:[{t:r,c:1,x:"Benar. "+e},...w.split("|").map(z=>{const[t,x]=z.split("~");return{t,c:0,x:x?x:"Kurang tepat. "+e}})]})),
+  e=P(NQ_E,"Ejaan"),t=P(NQ_T,"Tanda baca"),
+  b=BAKU.map((x,i)=>({q:"Mana penulisan yang baku?",c:"Kata baku",e:"",o:[{t:x[0],c:1,x:"Benar. "+x[0]+" adalah bentuk baku ("+x[2]+")."},{t:x[1],c:0,x:"“"+x[1]+"” sering dipakai tetapi tidak baku. Yang baku: "+x[0]+"."},...XV[i].split("|").map(v=>({t:v,c:0,x:"“"+v+"” tidak ada dalam KBBI. Yang baku: "+x[0]+"."}))]})),
+  k=KOSA.map(x=>{const d=shuf(KOSA.filter(y=>y!==x)).slice(0,3);return{q:"Apa arti kata “"+x[0]+"”?",c:"Kosa kata",e:"",o:[{t:x[2],c:1,x:"Benar. "+x[0]+" berarti "+x[2]+". Sinonim: "+x[3]+". Contoh: "+x[4]},...d.map(y=>({t:y[2],c:0,x:"Itu arti kata “"+y[0]+"”, bukan “"+x[0]+"”."}))]}});
+  return{m:[...e,...t],b,k,e,t}}
+
+/* ---------- State ---------- */
+const TABS=[["eyd","Ejaan"],["kosa","Kosa kata"],["baku","Kata baku"],["baca","Tanda baca"],["spok","SPOK"],["avatar","Avatar"],["game","Petualangan"],["rank","Peringkat"]];
+const LV=[[0,"Pemula"],[100,"Murid Rajin"],[300,"Juara Kelas"],[600,"Pakar Bahasa"],[1000,"Maestro Terabithia"]];
+let cur="eyd",user=null,nm="",DB=null,unsub=null;
+const pk=()=>"kb_pts_"+user,rk=()=>"kb_rnd_"+user,pts=()=>+st.get(pk())||0,sid=s=>s.replace(/[^a-z0-9_-]/g,"_");
+const lvl=p=>[...LV].reverse().find(l=>p>=l[0])[1];
+const chip=()=>{$("#chip").textContent="Skor terbaik "+pts()+" · "+lvl(pts())};
+(async()=>{try{if(window.claude)DB=await claude.use("db")}catch(e){DB=null}if(DB&&user){sync();if(cur==="rank")show()}})();
+async function sync(){if(!DB||!user)return;try{await DB.doc("scores/"+sid(user)).set({name:nm,points:pts(),rounds:+st.get(rk())||0,t:Date.now()})}catch(e){}}
+
+/* ---------- Avatar ---------- */
+const AV=[
+{n:"Si Petualang",d:"Pahlawan klasik berikat kepala merah.",b:"#f2a516"},
+{n:"Penyihir Kosmik",d:"Topi bintang dan sihir antariksa.",b:"#7048e8"},
+{n:"Astronot Aksara",d:"Siap menjelajah galaksi.",b:"#f1f3f5"},
+{n:"Ksatria Baja",d:"Baju zirah dengan jambul merah.",b:"#adb5bd"},
+{n:"Kucing Bintang",d:"Lincah dan penuh rasa ingin tahu.",b:"#ffa94d"},
+{n:"Ninja Senyap",d:"Gesit dan misterius.",b:"#343a40"},
+{n:"Robot Cerdas",d:"Antena menyala, otak penuh data.",b:"#74c0fc"},
+{n:"Bajak Laut Kata",d:"Berlayar mencari harta aksara.",b:"#e8590c"},
+{n:"Peri Cahaya",d:"Bersayap berkilau dan mahkota bintang.",b:"#f783ac"},
+{n:"Dino Mungil",d:"Kecil, hijau, dan pantang menyerah.",b:"#51cf66"}];
+const AT=[["Lubang Hitam","Menyedot musuh dan rintangan","#9775fa","#da77f2",20,1,1,1,1],["Hujan Bintang","Bintang berputar, ringan","#ffd43b","#b197fc",14,1.2,.9,1,.9],["Laser Kosmik","Sinar sangat cepat","#74c0fc","#e7f5ff",18,1.7,.8,1.1,1],["Tebasan Baja","Bulan sabit lebar dan kuat","#ced4da","#fa5252",22,.8,1.3,1,1.1],["Cakar Kilat","Murah dan cepat diulang","#ffa94d","#fff3bf",8,1.3,.8,.8,.6],["Shuriken Bayangan","Murah dan jarak jauh","#adb5bd","#f03e3e",10,1.5,.8,1.3,.7],["Sengatan Listrik","Zigzag menyetrum","#66d9e8","#ffe066",16,1.2,1,1,.9],["Bola Meriam","Berat, ledakan besar","#ff922b","#ffd43b",26,.7,1.4,1,1.3],["Debu Peri","Musuh kalah mengisi energi","#f783ac","#ffd43b",12,1,.9,1,.9],["Semburan Api","Jarak pendek yang panas","#ff6b00","#ffd43b",12,1.1,1.1,.6,.8]].map(([n,t,a,b,c,v,s,L,d],i)=>({n,t,a,b,c,v,s,L,d,k:i?[a,b,"#fff",b,a]:["#74c0fc","#da77f2","#fff","#ff8ad8","#8ce99a"]}));
+const avId=()=>{const v=+st.get("kb_av_"+user);return v>=0&&v<AV.length?v:0};
+function drawAv(c,i,w){const a=AV[i],A=AT[i],T=G?G.t:0,K="#15121f",fl=Math.sin(T*.2)*3,
+ F=(f,k)=>{c.fillStyle=f;c.fill();if(k){c.strokeStyle=K;c.lineWidth=2;c.lineJoin="round";c.stroke()}},
+ B=(x,y,wd,h,r,f)=>{c.beginPath();c.roundRect(x,y,wd,h,r);F(f,1)},
+ Tr=(x1,y1,x2,y2,x3,y3,f)=>{c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.lineTo(x3,y3);c.closePath();F(f,1)},
+ Q=(p,f)=>{c.beginPath();p.forEach((q,j)=>j?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath();F(f,1)},
+ glow=(x,y,r,col)=>{c.save();c.globalCompositeOperation="lighter";const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,"transparent");c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,7);c.fill();c.restore()},
+ eye=col=>{c.fillStyle="#fff";c.beginPath();c.ellipse(6,-3,5,4.5,0,0,7);c.fill();c.strokeStyle=K;c.lineWidth=1.5;c.stroke();c.fillStyle=col;c.beginPath();c.arc(7.5,-3,2.8,0,7);c.fill();c.fillStyle=K;c.beginPath();c.arc(8,-3,1.4,0,7);c.fill();c.fillStyle="#fff";c.fillRect(6,-5,1.6,1.6);c.strokeStyle=K;c.lineWidth=2.5;c.beginPath();c.moveTo(0,-9);c.lineTo(11,-7);c.stroke()},
+ smirk=()=>{c.strokeStyle=K;c.lineWidth=2;c.beginPath();c.moveTo(3,5);c.quadraticCurveTo(8,9,13,3);c.stroke();c.fillStyle="#fff";c.fillRect(11,3.5,2,2.2)};
+ c.save();glow(0,22,26,A.a+"99");
+ if(i===0)Q([[-12,-12],[-38,-8+fl],[-34,6+fl*1.4],[-40,16+fl],[-12,10]],"#d9322c");
+ if(i===1)Q([[-13,-14],[-33,16+fl],[-24,22],[-12,20]],"#4c2a9b");
+ if(i===2){B(-25,-10,11,24,4,"#adb5bd");c.save();c.globalCompositeOperation="lighter";Tr(-23,14,-19,28+Math.abs(fl)*3,-15,14,"#ffa94d");c.restore()}
+ if(i===3)Q([[-12,-14],[-36,2+fl],[-32,22],[-12,18]],"#c92a2a");
+ if(i===4){c.lineCap="round";c.strokeStyle=K;c.lineWidth=9;c.beginPath();c.moveTo(-12,12);c.quadraticCurveTo(-34,14,-30+fl,-12);c.stroke();c.strokeStyle=a.b;c.lineWidth=5;c.stroke();c.lineCap="butt";glow(-30+fl,-12,9,"#ffd43b")}
+ if(i===5){Q([[-12,-12],[-34,-14+fl],[-30,-6],[-12,-6]],"#e03131");Q([[-12,-8],[-32,2-fl],[-28,8],[-12,-2]],"#c92a2a")}
+ if(i===6){B(-24,-8,10,20,3,"#495057");glow(-19,4,10,"#74c0fc99")}
+ if(i===7)Q([[-13,0],[-32,18+fl],[-24,22],[-12,18]],"#a61e1e");
+ if(i===8){for(const q of[-1,1]){c.save();c.globalAlpha=.75;c.beginPath();c.ellipse(-18,-8+q*10,16,7,-.7*q+Math.sin(T*.3)*.2,0,7);F("#fcc2d7",1);c.restore()}glow(-20,-4,18,"#f783ac66")}
+ if(i===9){c.beginPath();c.moveTo(-12,6);c.quadraticCurveTo(-30,4+fl,-34,16);c.lineTo(-12,18);F(a.b,1);for(let j=0;j<3;j++)Tr(-18-j*5,8+j*2,-15-j*5,2+j*2,-12-j*5,8+j*2,"#e8590c")}
+ B(-14,-18,28,36,10,a.b);
+ const g=c.createLinearGradient(0,-18,0,18);g.addColorStop(0,"rgba(255,255,255,.4)");g.addColorStop(.5,"rgba(255,255,255,0)");g.addColorStop(1,"rgba(0,0,0,.3)");c.fillStyle=g;c.beginPath();c.roundRect(-14,-18,28,36,10);c.fill();
+ c.fillStyle=K;c.fillRect(-14,8,28,4);c.fillStyle="#ffd43b";c.fillRect(-3,7,6,6);glow(-6,2,9,A.b+"88");star(c,-6,2,5,A.b);
+ B(-10+w,15,9,8,3,"#2a2438");B(2-w,15,9,8,3,"#2a2438");c.fillStyle=A.a;c.fillRect(-9+w,17,7,2);c.fillRect(3-w,17,7,2);
+ if(i===0){Q([[-14,-17],[-12,-30],[-6,-24],[-2,-38],[3,-25],[9,-34],[12,-24],[15,-17]],"#8a4b14");B(-15,-19,30,6,2,"#d9322c");Q([[-14,-17],[-28,-12-fl],[-24,-6],[-14,-11]],"#d9322c");B(-1,-9,14,7,3,K);c.fillStyle="#74c0fc";c.fillRect(2,-7,4,1.5);c.fillStyle="rgba(255,255,255,.7)";c.fillRect(8,-8,3,1.2);smirk()}
+ else if(i===1){B(-24,-20,46,7,3,"#5f3dc4");Q([[-15,-19],[2,-50+fl*.5],[16,-19]],"#7048e8");c.fillStyle="#ffd43b";c.fillRect(-14,-24,29,3);glow(2,-33,10,"#ffd43bcc");star(c,2,-33,6,"#fff7a8");eye(A.a);smirk()}
+ else if(i===2){B(-18,-22,36,30,13,"rgba(220,235,255,.55)");B(-12,-17,28,20,9,"#1c3d5a");c.strokeStyle="rgba(255,255,255,.8)";c.lineWidth=2;c.beginPath();c.arc(2,-8,8,3.6,4.9);c.stroke();B(-1,-32,3,11,1,"#868e96");glow(0,-34,7,"#ff6b6bcc");eye(A.a)}
+ else if(i===3){B(-15,-24,30,16,6,"#adb5bd");Q([[-6,-24],[-28,-34+fl],[-22,-22],[-2,-19]],"#e03131");Q([[0,-24],[3,-31],[6,-24]],"#868e96");c.fillStyle=K;c.fillRect(-2,-14,16,6);glow(10,-11,9,"#74c0fccc");c.fillStyle="#9be9ff";c.fillRect(2,-12,10,2)}
+ else if(i===4){Tr(-14,-16,-11,-34,0,-18,a.b);Tr(3,-18,12,-34,14,-16,a.b);Tr(-11,-18,-10,-28,-4,-19,"#ffb3c8");Tr(5,-19,11,-28,12,-18,"#ffb3c8");c.fillStyle="#e8590c";c.fillRect(-14,2,7,3);c.fillRect(-14,9,7,3);eye(A.a);smirk();c.strokeStyle=K;c.lineWidth=1.2;c.beginPath();c.moveTo(12,2);c.lineTo(23,0);c.moveTo(12,5);c.lineTo(23,7);c.stroke()}
+ else if(i===5){B(-15,-22,30,16,7,"#212529");c.fillStyle="#e03131";c.fillRect(-15,-16,30,5);B(-5,-16,10,5,1,"#ced4da");B(1,-8,13,7,2,"#0b0b10");glow(8,-5,8,"#ff2b2b88");c.fillStyle="#fff";c.fillRect(3,-6,9,2.5)}
+ else if(i===6){B(-1,-30,3,12,1,"#868e96");glow(0,-33,8,"#ff6b6bcc");c.fillStyle="#e03131";c.beginPath();c.arc(0,-33,3,0,7);c.fill();B(-17,-8,5,9,2,"#495057");B(0,-9,14,9,3,"#0b1a24");c.fillStyle="#66d9e8";c.fillRect(2+(T*.15%8),-6,4,3);glow(8,-4,10,"#66d9e855")}
+ else if(i===7){Q([[-24,-18],[-14,-34],[0,-40],[14,-34],[24,-18],[14,-22],[-14,-22]],"#15121f");c.strokeStyle="#ffd43b";c.lineWidth=2;c.beginPath();c.moveTo(-23,-19);c.lineTo(14,-23);c.stroke();c.fillStyle="#fff";c.beginPath();c.arc(0,-30,5.5,0,7);c.fill();c.fillStyle=K;c.fillRect(-2.5,-31,2,2.4);c.fillRect(.7,-31,2,2.4);c.strokeStyle=K;c.lineWidth=2;c.beginPath();c.moveTo(-14,-14);c.lineTo(14,2);c.stroke();eye(A.a);smirk();c.fillStyle="#ffd43b";c.fillRect(12,3.5,2,2.2)}
+ else if(i===8){Q([[-14,-18],[-19,-6],[-14,3],[-12,-12]],"#f783ac");Q([[-12,-18],[-12,-28],[-6,-22],[0,-32],[6,-22],[12,-28],[12,-18]],"#ffd43b");glow(0,-27,11,"#fff3a8aa");eye(A.a);c.fillStyle="rgba(255,120,160,.55)";c.beginPath();c.ellipse(11,2,3,2,0,0,7);c.fill();smirk()}
+ else{for(let j=0;j<4;j++)Tr(-12+j*9,-17,-8+j*9,-32-(j%2)*5,-4+j*9,-17,"#e8590c");eye(A.a);smirk();c.fillStyle="#fff";c.fillRect(3,6,2,3);c.fillRect(8,6,2,3)}
+ c.beginPath();c.arc(15,5,4,0,7);F("#ffd8a8",1);
+ if(i===3){c.beginPath();c.moveTo(16,2);c.lineTo(40,-3);c.lineTo(40,3);c.closePath();F("#e9ecef",1);c.fillStyle="#ffd43b";c.fillRect(13,-3,3,10);glow(36,0,11,"#74c0fc99")}
+ else{glow(27,2,16,A.a+"cc");c.fillStyle="#fff";c.beginPath();c.arc(27,2,4,0,7);c.fill();c.strokeStyle=A.b;c.lineWidth=1.5;c.beginPath();c.arc(27,2,7,T*.1,T*.1+4.2);c.stroke()}
+ c.globalAlpha=.85;for(let j=0;j<3;j++){const q=T*.05+j*2.1;star(c,Math.cos(q)*26,Math.sin(q)*24-6,2.6,A.b)}
+ c.restore()}
+function drawHav(){const c=$("#havc").getContext("2d");c.clearRect(0,0,48,48);c.save();c.translate(22,32);c.scale(.6,.6);drawAv(c,avId(),0);c.restore()}
+function avatar(){const cu=avId();
+  $("#view").innerHTML=`<h2>Pilih avatarmu</h2><p class="sub">Avatar ini jadi pahlawanmu di Petualangan Aksara dan tampil di pojok atas. Kamu bisa menggantinya kapan saja.</p><div class="grid">${AV.map((a,i)=>`<div class="card avc"><canvas width="110" height="112" data-a="${i}" aria-label="Avatar ${a.n}"></canvas><h3>${a.n}</h3><p class="ex" style="margin:.1rem 0 .7rem">${a.d}<br><b>⚡ ${AT[i].n}</b>: ${AT[i].t} (energi ${AT[i].c})</p><canvas width="240" height="64" data-pv="${i}" style="width:100%;max-width:240px;border-radius:12px;margin:.1rem auto .7rem" aria-label="Pratinjau efek ${AT[i].n}"></canvas><button class="btn${i===cu?"":" alt"}" data-p="${i}">${i===cu?"Dipakai":"Pilih"}</button></div>`).join("")}</div>`;
+  $d.querySelectorAll("canvas[data-a]").forEach(cv=>{const c=cv.getContext("2d");c.translate(50,74);c.scale(1.5,1.5);drawAv(c,+cv.dataset.a,0)});
+  $d.querySelectorAll("button[data-p]").forEach(b=>b.onclick=()=>{st.set("kb_av_"+user,b.dataset.p);drawHav();avatar()});avPreview()}
+
+/* ---------- Tampilan ---------- */
+function nav(){$("#nav").innerHTML=TABS.map(([k,l])=>`<button role="tab" data-k="${k}" aria-selected="${k===cur}">${l}</button>`).join("");
+  $("#nav").querySelectorAll("button").forEach(b=>b.onclick=()=>{cur=b.dataset.k;nav();show()})}
+function show(){
+  if(unsub){unsub();unsub=null}
+  stopGame();
+  document.body.dataset.tab=cur;
+  const v=$("#view");
+  if(cur==="eyd")v.innerHTML=hero("eyd")+`<p class="sub">Ketuk setiap aturan untuk membuka penjelasan serta contoh benar dan salahnya.</p>`+EYD.map((e,i)=>`<details class="rule" style="--i:${i}"${i?"":" open"}><summary><span class="n">${i+1}</span>${e[0]}</summary><div class="rb"><p>${e[1]}</p>${ED[e[0]]?`<div class="dt"><b>Penjelasan lebih lengkap</b><p>${ED[e[0]]}</p></div>`:""}${e[2]?`<div class="vs"><div class="y"><small class="gd">✓ Benar</small>${e[2]}</div><div class="x"><small class="bd">✗ Salah</small><span class="ng">${e[3]}</span></div></div>`:""}</div></details>`).join("");
+  if(cur==="baca")baca();if(cur==="spok")spok();if(cur==="avatar")avatar();
+  if(cur==="kosa")kosa();if(cur==="baku")baku();if(cur==="game")game();if(cur==="rank")rank();
+}
+const DEF={
+eyd:["Apa itu ejaan?","Ejaan ialah kumpulan aturan untuk menuliskan bunyi bahasa menjadi huruf, kata, dan kalimat. Ejaan mengatur pemakaian huruf, penulisan kata, penulisan unsur serapan, dan pemakaian tanda baca, agar tulisan seragam dan mudah dipahami.",["Huruf","Penulisan kata","Unsur serapan","Tanda baca"]],
+kosa:["Apa itu kosa kata?","Kosa kata (perbendaharaan kata) adalah seluruh kata yang dimiliki suatu bahasa atau yang dikuasai seseorang. Makin kaya kosa katamu, makin tepat dan hidup caramu menyampaikan gagasan.",["Arti","Sinonim","Contoh kalimat"]],
+baku:["Apa itu kata baku?","Kata baku adalah kata yang ejaan dan lafalnya sesuai kaidah bahasa standar dan tercantum dalam KBBI. Kata ini dipakai dalam situasi resmi seperti surat, karya ilmiah, dan pidato.",["Sesuai KBBI","Situasi resmi","Lawannya: tidak baku"]],
+spok:["Apa itu SPOK?","SPOK adalah singkatan dari Subjek, Predikat, Objek, dan Keterangan, yaitu unsur-unsur pembentuk kalimat. Dengan memahaminya, kamu bisa menyusun kalimat yang lengkap, jelas, dan mudah dipahami. Satu unsur lagi, Pelengkap (Pel), sering muncul dan ikut dibahas di sini.",["Subjek","Predikat","Objek","Pelengkap","Keterangan"]],
+baca:["Apa itu tanda baca?","Tanda baca adalah lambang tulis selain huruf yang dipakai untuk menunjukkan jeda, intonasi, dan struktur kalimat. Tanpa tanda baca, tulisan mudah disalahartikan.",["Jeda","Intonasi","Struktur kalimat"]]};
+const FXW={spok:["S","P","O","K","Pel","S","P","O","K","S"],eyd:["A","b","é","ng","ny","di-","ke-","!","?","C"],baku:["✓","✗","✓","baku","✓","KBBI","✓","✗"],baca:[".",",","?","!",";",":","“ ”","( )","-","…"]};
+const fxs=k=>{const L=k==="kosa"?KOSA.slice(0,10).map(x=>x[0]):FXW[k];return `<div class="fx fx-${k}" aria-hidden="true">${L.map((w,i)=>`<span style="left:${(i*37+8)%92}%;--d:${7+(i*13%6)}s;--dl:-${(i*17%9)}s;--s:${.9+(i%4)*.3}rem">${w}</span>`).join("")}</div>`};
+const unanim=q=>setTimeout(()=>{const e=$(q);e&&e.classList.remove("anim")},2400);
+const hero=k=>`<section class="hero h-${k}">${fxs(k)}<div class="hk">Pengertian</div><h2>${DEF[k][0]}</h2><p>${DEF[k][1]}</p>${DEF[k][2].map(x=>`<span class="pl">${x}</span>`).join("")}</section>`;
+function baca(){
+  const C=["#ffd43b","#ff8787","#74c0fc","#8ce99a","#eebefa","#ffa94d"];
+  $("#view").innerHTML=hero("baca")+`<div class="board"><div class="bgrid">${BACA.map((e,i)=>{const g=(e[0].match(/\s\(\s(.+)\s\)$/)||["",""])[1],n=e[0].replace(/\s\(\s.+$/,"");return `<article class="ch" style="--c:${C[i%6]};--i:${i}"><div class="g" aria-hidden="true">${g}</div><h3>${n}</h3><p>${e[1]}</p><p><b>Perhatikan:</b> ${e[2]}</p><div class="ex2">${e[3]}</div><p><b>Lebih lengkap:</b> ${BDT[i]||""}</p></article>`}).join("")}</div></div>`}
+function kosa(){
+  $("#view").innerHTML=hero("kosa")+`<label for="q">Cari kata</label><input id="q" placeholder="mis. gigih"><p class="sub" id="cn"></p><div class="grid anim" id="kg"></div>`;
+  const draw=()=>{const q=$("#q").value.toLowerCase(),L=KOSA.map((k,i)=>[k,i]).filter(([k])=>k[0].toLowerCase().includes(q)||k[2].includes(q));
+    $("#cn").textContent=L.length+" kata · ketuk kartu untuk membaliknya";
+    $("#kg").innerHTML=L.map(([k,i])=>`<button class="fc" aria-pressed="false" style="--h:${i*53%360};--i:${i%12}"><span class="fi"><span class="ff"><b>${k[0]}</b><i>${k[1]}</i></span><span class="fb"><b>${k[0]}</b>${k[2]}.<br><small>Sinonim: ${k[3]}</small><br><small>${KD[k[0]]||""}</small><br><span class="eg">${k[4]}</span></span></span></button>`).join("")||"<p>Kata tidak ditemukan. Coba kata lain.</p>";
+    $d.querySelectorAll(".fc").forEach(b=>b.onclick=()=>{b.classList.toggle("on");b.setAttribute("aria-pressed",b.classList.contains("on"))})};
+  $("#q").oninput=draw;draw();unanim("#kg")}
+function baku(){
+  $("#view").innerHTML=hero("baku")+`<h3>Jurus mengenali kata baku</h3><div class="tips">${TIPS.map((t,i)=>`<div class="tip" style="--i:${i}"><b>Jurus ${i+1}</b>${t}</div>`).join("")}</div><label for="q">Cari kata</label><input id="q" placeholder="mis. risiko"><div class="vgrid anim" id="tb"></div>`;
+  const draw=()=>{const q=$("#q").value.toLowerCase();$("#tb").innerHTML=BAKU.filter(b=>b.join(" ").includes(q)).map((b,j)=>`<div class="vr" style="--i:${j%12}"><div class="a">✓ ${b[0]}</div><div class="m">VS</div><div class="b">${b[1]}</div><div class="c">${b[2]}.<br><b>Cara mengingat:</b> ${BD[b[0]]||""}</div></div>`).join("")||"<p>Tidak ada hasil.</p>"};
+  $("#q").oninput=draw;draw();unanim("#tb")}
+
+/* ---------- Petualangan (game 2D) ---------- */
+const W=2400,GY=340,QP=null;let QPOOL=null,G=null,raf=0,last=0;const KEY={};
+const STG=[
+{n:"Hutan Ejaan",b:"Raja Salah Tulis",hp:5,sky:["#8fe3ff","#eaffd6"],gr:"#3f9b50",gd:"#2b6b38",bc:"#e8590c",bk:["#ff6b6b","#ffa94d","#ffe066"],h:"Awas duri tajam dan slime",q:()=>QPOOL.e},
+{n:"Gua Kosa Kata",b:"Naga Sinonim",hp:6,sky:["#35265f","#9a74d0"],gr:"#6f4fa6",gd:"#47317b",bc:"#7048e8",bk:["#b197fc","#69db7c","#ffffff"],h:"Waspadai kelelawar dan stalaktit jatuh",q:()=>QPOOL.k},
+{n:"Gunung Baku",b:"Penyihir Tidak Baku",hp:7,sky:["#ffb067","#fff1bd"],gr:"#a77b4d",gd:"#70502e",bc:"#c92a2a",bk:["#f03e3e","#be4bdb","#fcc2d7"],h:"Hindari lava dan batu menggelinding",q:()=>QPOOL.b},
+{n:"Menara Tanda Baca",b:"Ratu Titik Koma",hp:8,sky:["#0b7285","#c5f6fa"],gr:"#2f8f9d",gd:"#0b4f5c",bc:"#1098ad",bk:["#66d9e8","#ffffff","#ffd43b"],h:"Awas tiang listrik yang menyala dan robot patroli",q:()=>QPOOL.t},
+{n:"Galaksi Terabithia",b:"Kaisar Typo",hp:11,sky:["#07071f","#3b1c6e"],gr:"#2d2a5a",gd:"#1a1740",bc:"#862e9c",bk:["#e599f7","#ff6b6b","#ffffff"],h:"Awas hujan meteor dan UFO penyerang",mix:1,q:()=>{const a=[QPOOL.e,QPOOL.k,QPOOL.b,QPOOL.t].map(shuf),o=[];for(let i=0;i<4;i++)a.forEach(x=>o.push(x[i]));return o}}];
+const COS=["#74c0fc","#da77f2","#ffffff","#ff8ad8","#8ce99a"];
+function stopGame(){cancelAnimationFrame(raf);G=null;for(const k in KEY)KEY[k]=0}
+addEventListener("keydown",e=>{if(!G||cur!=="game")return;
+  if(G.mode==="run"&&["ArrowLeft","ArrowRight","ArrowUp"," "].includes(e.key))e.preventDefault();
+  KEY[e.key]=1;
+  if(G.mode==="boss"&&/^[1-4]$/.test(e.key)){const b=$d.querySelectorAll("#qa .opt:not(:disabled)")[e.key-1];if(b)b.click()}});
+addEventListener("keyup",e=>{KEY[e.key]=0});
+function game(){
+  QPOOL=pool();
+  $("#view").innerHTML=`<h2>Petualangan Aksara</h2><p class="sub">Jelajahi lima dunia, kumpulkan koin, injak slime, lalu kalahkan boss dengan menjawab soal. Skor terbaikmu masuk peringkat.</p>
+  <div class="gwrap"><canvas id="cv" width="800" height="420" aria-label="Arena permainan"></canvas><div class="ov" id="ov"></div></div>
+  <div class="pad"><button id="TL" aria-label="Kiri">◀</button><button id="TR" aria-label="Kanan">▶</button><button id="TJ" aria-label="Lompat">Lompat</button><button id="TS" aria-label="Tembak">Tembak</button></div>
+  <div id="qa"></div>`;
+  [["TL","TL"],["TR","TR"],["TJ","TJ"],["TS","TS"]].forEach(([i,k])=>{const b=$("#"+i);b.onpointerdown=e=>{e.preventDefault();KEY[k]=1};["onpointerup","onpointerleave","onpointercancel"].forEach(ev=>b[ev]=()=>KEY[k]=0)});
+  G={mode:"menu",i:0,p:{x:60,y:GY-36,vx:0,vy:0,g:1,f:1},pf:[],co:[],en:[],cam:0,t:0,fx:[],pt:[],hz:[],bl:[],cd:0,hp:3,score:0,inv:0,bf:0,hf:0,bhp:1,ban:0,qs:[],qi:0,av:avId()};
+  ov(`<div><h3>Petualangan Aksara</h3><p>Boss menjaga setiap gerbang. Gerbang boss terkunci sampai kamu mengalahkan sebagian musuh di jalan. Hanya jawaban benar yang bisa melukai boss.</p><p class="ex">Geser: ← → atau A D · Lompat: ↑, W, atau Spasi · Serangan avatar: tekan X/J, tahan 1 detik lalu lepas untuk serangan BESAR (energi 2x) · Jawab: klik atau tekan 1–4 · Serangan memakai ⚡ energi (pulih pelan; koin dan injak musuh mengisi energi)</p><button class="btn" id="st">Mulai petualangan</button></div>`);
+  $("#st").onclick=newRun;draw();last=performance.now();raf=requestAnimationFrame(loop)}
+const ov=h=>{const o=$("#ov");o.innerHTML=h;o.classList.remove("hide")},ovHide=()=>$("#ov").classList.add("hide");
+function newRun(){G.hp=3;G.score=0;loadStage(0)}
+function mk(i){let s=i*77+5;const r=()=>(s=(s*16807)%2147483647)/2147483647,pf=[],co=[],en=[];
+  for(let x=450;x<W-700;x+=280+r()*160){const w=110+r()*60,y=270-r()*30;pf.push({x,y,w});for(let k=0;k<3;k++)co.push({x:x+16+k*(w-32)/2,y:y-28,got:0})}
+  for(let x=300;x<W-650;x+=170+r()*120)co.push({x,y:GY-26,got:0});
+  for(let x=380+i*40;x<W-650;x+=150+r()*95-i*8)en.push({x,x0:x-150,x1:x+150,d:1,y:i===1||i===4?GY-62:GY-26,by:GY-62,t:i,alive:1,sp:1.5+i*.35});
+  const hz=[];
+  if(i===0)for(let x=420;x<W-650;x+=190+r()*100)hz.push({k:"spike",x,y:GY-20,w:36,h:20});
+  if(i===1)for(let x=520;x<W-650;x+=210+r()*100)hz.push({k:"drip",x,y:20,w:18,h:36,vy:0,f:0});
+  if(i===2)for(let x=520;x<W-650;x+=235+r()*120)hz.push({k:"lava",x,y:GY-8,w:70,h:8});
+  if(i===3)for(let x=520;x<W-650;x+=195+r()*90)hz.push({k:"zap",x,y:GY-76,w:18,h:76,ph:r()*140|0,on:0});
+  if(i&&i!==2)for(let x=500;x<W-650;x+=420-i*20+r()*130)hz.push({k:"spike",x,y:GY-20,w:36,h:20});
+  return{pf,co,en,hz}}
+function loadStage(i){const S=STG[i];Object.assign(G,mk(i),{i,p:{x:60,y:GY-36,vx:0,vy:0,g:1,f:1},cam:0,mode:"run",fx:[],pt:[],bl:[],cd:0,inv:0,bf:0,hf:0,bhp:S.hp,qi:0,qs:S.mix?S.q():shuf(S.q()),ban:150,nr:100,nf:0,ss:G.score});COS.splice(0,5,...AT[G.av].k);G.qt=Math.ceil(G.en.length*.65);G.kills=0;G.gm=0;$("#qa").innerHTML="";ovHide()}
+function update(k){G.t++;if(G.ban>0)G.ban--;if(G.inv>0)G.inv--;if(G.bf>0)G.bf--;if(G.hf>0)G.hf--;
+  for(const f of G.fx){f.t+=k;const u=Math.min(f.t/f.m,1);f.x=f.sx+(f.tx-f.sx)*u;f.y=f.sy+(f.ty-f.sy)*u+Math.sin(u*Math.PI*3)*18*(1-u);
+    if(f.o==="p")atkTrail(G.pt,G.av,f.x,f.y,f.r*.9,1);
+    for(let j=0;j<2;j++)G.pt.push({x:f.x,y:f.y,vx:(Math.random()-.5)*2,vy:(Math.random()-.5)*2,l:26,m:26,c:f.c[Math.random()*3|0]});
+    if(u>=1){f.d=1;if(f.o==="p"){G.bf=20;burst(f.tx,f.ty,f.c,G.bhp<=0?90:36);atkHit(G.pt,G.av,f.tx,f.ty,2)}else{G.hf=30;burst(f.tx,f.ty,f.c,36)}}}
+  G.fx=G.fx.filter(f=>!f.d);
+  for(const q of G.pt){q.x+=q.vx*k;q.y+=q.vy*k;q.l-=k;if(q.g)q.vy+=q.g*k}G.pt=G.pt.filter(q=>q.l>0);
+  if(G.mode!=="run")return;const p=G.p,A=AT[G.av];G.cd--;G.nr=Math.min(100,G.nr+.16*k);if(G.nf>0)G.nf--;
+  const fk=KEY.x||KEY.X||KEY.j||KEY.J||KEY.TS;
+  if(fk&&G.cd<=0){G.ch=Math.min((G.ch||0)+k,60);if(G.ch>5&&G.t%2===0){const cx=p.x+14+p.f*34,cy=p.y+16,an=Math.random()*6.2832,dd=34+Math.random()*34;G.pt.push({k:"s",z:4,x:cx+Math.cos(an)*dd,y:cy+Math.sin(an)*dd,vx:-Math.cos(an)*dd/14,vy:-Math.sin(an)*dd/14,l:14,m:14,c:Math.random()<.5?A.a:A.b})}}
+  else if(!fk&&G.ch>0){if(G.cd<=0){const big=G.ch>=45,cs=A.c*(big?2.2:1),mx=p.x+14+p.f*24;if(G.nr>=cs){G.nr-=cs;G.bl.push({x:mx,sx:mx,y:p.y+16,vx:(big?5:7)*A.v*p.f,l:(big?130:80)*A.L,r:(big?22:10)*A.s,big});G.cd=(big?70:42)*A.d;burst(mx,p.y+16,COS,big?40:12);atkHit(G.pt,G.av,mx,p.y+16,big?1:0)}else G.nf=80}G.ch=0}
+  const l=KEY.ArrowLeft||KEY.a||KEY.A||KEY.TL,r=KEY.ArrowRight||KEY.d||KEY.D||KEY.TR;
+  p.vx=((r?1:0)-(l?1:0))*4.2;if(l&&!r)p.f=-1;if(r&&!l)p.f=1;
+  if((KEY.ArrowUp||KEY[" "]||KEY.w||KEY.W||KEY.TJ)&&p.g){p.vy=-12.5;p.g=0}
+  p.vy+=.65*k;p.x=Math.max(10,p.x+p.vx*k);const py=p.y;p.y+=p.vy*k;p.g=0;
+  if(p.y+36>=GY){p.y=GY-36;p.vy=0;p.g=1}
+  for(const f of G.pf)if(p.vy>=0&&p.x+28>f.x&&p.x<f.x+f.w&&p.y+36>=f.y&&py+36<=f.y+4){p.y=f.y-36;p.vy=0;p.g=1}
+  for(const c of G.co)if(!c.got&&Math.abs(p.x+14-c.x)<20&&Math.abs(p.y+18-c.y)<28){c.got=1;G.score+=5;G.nr=Math.min(100,G.nr+3)}
+  for(const e of G.en){if(!e.alive)continue;e.x+=e.d*e.sp*k;if(e.t===1||e.t===4)e.y=e.by+Math.sin(G.t*.08+e.x)*28;if(e.x<e.x0||e.x>e.x1)e.d*=-1;
+    if(p.x+28>e.x-15&&p.x<e.x+15&&p.y+36>e.y&&p.y<e.y+26){
+      if(p.vy>1&&py+36<=e.y+10){e.alive=0;G.kills++;p.vy=-9;G.score+=10;G.nr=Math.min(100,G.nr+8)}
+      else if(G.inv<=0&&hurt())return}}
+  if(G.i<4&&G.t%(G.i===2?92:G.i===0?240:170)===0&&p.x<W-800)G.hz.push({k:"rock",x:G.cam+850,y:GY-28,w:28,h:28,vx:-(2.8+G.i*.3)});
+  if(G.i===4&&G.t%40===0&&p.x<W-650)G.hz.push({k:"met",x:p.x+120+Math.random()*480,y:-30,w:26,h:26,vx:-2.2,my:4.6});
+  for(const h of G.hz){
+    if(h.k==="drip"){if(!h.f&&Math.abs(p.x-h.x)<320)h.f=1;if(h.f===1){h.vy+=.5*k;h.y+=h.vy*k;if(h.y+h.h>=GY){h.f=2;burst(h.x+9,GY,["#cbb8ff","#fff","#b197fc"],12)}}}
+    if(h.k==="zap")h.on=(G.t+h.ph)%140<70;
+    if(h.vx)h.x+=h.vx*k;
+    if(h.my){h.y+=h.my*k;if(h.y>GY-24){h.f=2;burst(h.x+13,GY-10,["#ffa94d","#ff6b6b","#fff"],14)}}
+    if(h.f!==2&&(h.k!=="zap"||h.on)&&p.x+5<h.x+h.w&&p.x+23>h.x&&p.y+4<h.y+h.h&&p.y+36>h.y&&G.inv<=0&&hurt())return}
+  for(const b of G.bl){b.x+=b.vx*k;b.l-=k;atkTrail(G.pt,G.av,b.x,b.y,b.r,b.vx);b.r=Math.min(b.big?52:30,b.r+.6*k);
+    for(let j=0;j<2;j++){const a=Math.random()*7;G.pt.push({x:b.x+Math.cos(a)*b.r*2.8,y:b.y+Math.sin(a)*b.r*2.8,vx:-Math.cos(a)*2.6+b.vx*.9,vy:-Math.sin(a)*2.6,l:20,m:20,c:COS[Math.random()*5|0]})}
+    for(const e of G.en)if(e.alive){const dx=b.x-e.x,dy=b.y-(e.y+13);if(Math.abs(dx)<(b.big?340:200)&&Math.abs(dy)<(b.big?200:120)){e.x+=dx*(b.big?.12:.07)*k;e.y+=dy*.04*k;e.by+=dy*.04*k}
+      if(Math.hypot(dx,dy)<b.r+18){e.alive=0;G.kills++;G.score+=10;if(G.av===8)G.nr=Math.min(100,G.nr+7);burst(e.x,e.y+13,COS,22);atkHit(G.pt,G.av,e.x,e.y+13,b.big?2:1)}}
+    for(const h of G.hz)if(h.f!==2&&(h.my||h.vx)){const dx=b.x-h.x-13,dy=b.y-h.y-13;if(Math.abs(dx)<(b.big?340:200)&&Math.abs(dy)<(b.big?240:160)){h.x+=dx*(b.big?.12:.08)*k;h.y+=dy*.06*k}
+      if(Math.hypot(dx,dy)<b.r+16){h.f=2;G.score+=5;burst(h.x+13,h.y+13,COS,16);atkHit(G.pt,G.av,h.x+13,h.y+13,1)}}
+    if(b.l<=0||Math.abs(b.x-p.x)>800){b.d=1;burst(b.x,b.y,COS,30);atkHit(G.pt,G.av,b.x,b.y,b.big?1:0)}}
+  G.bl=G.bl.filter(b=>!b.d);G.hz=G.hz.filter(h=>h.f!==2&&!(h.vx&&h.x<G.cam-80));
+  G.cam=Math.max(0,Math.min(W-800,p.x-300));
+  if(G.gm>0)G.gm--;if(p.x>=W-520){if(G.kills<G.qt){p.x=W-521;G.gm=120}else{G.mode="boss";p.vx=0;p.y=GY-36;p.vy=0;p.f=1;askQ()}}}
+function hurt(){const p=G.p;G.hp--;G.inv=70;p.vy=-7;p.x=Math.max(10,p.x-30*p.f);if(G.hp<=0){dead();return 1}}
+function burst(x,y,cols,n){for(let i=0;i<n;i++){const a=Math.random()*7,v=1+Math.random()*5;G.pt.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:30+Math.random()*20,m:50,c:cols[i%cols.length]})}}
+function shoot(o){const S=STG[G.i],p=G.p,by=GY-90,bx=W-170;G.fx.push(o==="p"?{o,sx:p.x+30,sy:p.y+16,tx:bx-60,ty:by,m:34,t:0,c:AT[G.av].k,r:G.bhp<=0?26:15}:{o,sx:bx-80,sy:by,tx:p.x+14,ty:p.y+18,m:30,t:0,c:S.bk,r:16})}
+function askQ(){const q=G.qs[G.qi++%G.qs.length],o=shuf(q.o);
+  $("#qa").innerHTML=`<div class="card"><div class="sub" style="margin:0">${STG[G.i].b} menghadang! Jawab dengan benar untuk menyerang (${AT[G.av].n}).</div><div class="q"><span class="chip" style="font-size:.8rem;margin-right:.4rem">${esc(q.c)}</span>${esc(q.q)}</div><div class="opts">${o.map((x,i)=>`<button class="opt" data-i="${i}">${i+1}. ${esc(x.t)}</button>`).join("")}</div><div id="fb"></div></div>`;
+  $d.querySelectorAll("#qa .opt").forEach(b=>b.onclick=e=>ans(o,e.currentTarget))}
+function ans(o,b){const el=$d.querySelectorAll("#qa .opt"),ok=o[b.dataset.i].c===1;
+  el.forEach((x,i)=>{x.disabled=true;if(o[i].c)x.classList.add("ok")});
+  if(ok){G.bhp--;G.score+=20;shoot("p")}else{b.classList.add("no");G.hp--;shoot("b")}
+  const fin=ok&&G.bhp<=0;
+  $("#fb").innerHTML=`<p style="margin:0 0 .5rem"><b class="${ok?"gd":"bd"}">${ok?(fin?"Pukulan terakhir! Boss tumbang.":"Kena! Boss kehilangan 1 nyawa."):"Meleset! Kamu terluka."}</b> Pelajari penjelasan tiap pilihan:</p>${o.map((x,i)=>`<div class="xp ${x.c?"ok":"no"}"><b class="${x.c?"gd":"bd"}">${x.c?"✓":"✗"} ${i+1}. ${esc(x.t)}</b> — ${esc(x.x)}</div>`).join("")}<p style="margin:.5rem 0 0"><button class="btn" id="nx">${fin?"Rebut hadiah":"Lanjut"}</button></p>`;
+  $("#nx").focus();$("#nx").onclick=()=>{if(fin)clearStage();else if(G.hp<=0)dead();else askQ()}}
+function clearStage(){G.mode="clear";G.score+=100;st.set(rk(),(+st.get(rk())||0)+1);$("#qa").innerHTML="";
+  if(G.i===STG.length-1){G.score+=200;return endRun(true)}
+  ov(`<div><h3>${STG[G.i].b} kalah!</h3><p>+100 poin. Skor kini ${G.score}. Kamu mendapat 1 nyawa tambahan (maks 3).</p><button class="btn" id="go2">Lanjut ke ${STG[G.i+1].n}</button></div>`);
+  $("#go2").onclick=()=>{G.hp=Math.min(3,G.hp+1);loadStage(G.i+1)}}
+function dead(){G.mode="dead";G.bl=[];$("#qa").innerHTML="";const S=STG[G.i];
+  ov(`<div><h3>Kamu kalah!</h3><p>Tenang, kamu tidak mulai dari awal. Ulangi Tahap ${G.i+1}: ${S.n} dengan nyawa penuh.<br>Skor tahap ini dikembalikan ke ${G.ss}.</p><button class="btn" id="rt">Ulangi tahap ini</button> <button class="btn alt" id="fin" style="color:#fff;border-color:#fff8">Akhiri &amp; simpan skor</button></div>`);
+  $("#rt").onclick=()=>{G.hp=3;G.score=G.ss;loadStage(G.i)};$("#fin").onclick=()=>endRun(false)}
+function endRun(win){G.mode="end";$("#qa").innerHTML="";const nb=G.score>pts();if(nb)st.set(pk(),G.score);chip();sync();
+  ov(`<div><h3>${win?"Petualangan tamat!":"Petualangan berakhir"}</h3><p>Skor ronde ini: <b>${G.score}</b>${nb?" — rekor baru!":""}<br>Skor terbaik: ${pts()} (${lvl(pts())})</p><button class="btn" id="again">Main lagi</button> <button class="btn alt" id="gr" style="color:#fff;border-color:#fff8">Lihat peringkat</button></div>`);
+  $("#again").onclick=newRun;$("#gr").onclick=()=>{cur="rank";nav();show()}}
+function loop(t){if(!G)return;const k=Math.min((t-last)/16.67,2)||1;last=t;update(k);draw();raf=requestAnimationFrame(loop)}
+function drawBoss(c,i,S){const f=G.bf>0,col=f?"#fff":S.bc,e=(x,y,r)=>{c.fillStyle="#fff";c.beginPath();c.arc(x,y,r,0,7);c.fill();c.fillStyle="#222";c.beginPath();c.arc(x-4,y+1,r*.45,0,7);c.fill()};
+  if(i===0){c.fillStyle=col;c.beginPath();c.arc(0,0,78,Math.PI,0);c.rect(-78,0,156,70);c.fill();
+    c.fillStyle="#ffd43b";c.beginPath();c.moveTo(-50,-62);c.lineTo(-50,-112);c.lineTo(-25,-86);c.lineTo(0,-120);c.lineTo(25,-86);c.lineTo(50,-112);c.lineTo(50,-62);c.fill();
+    e(-28,-10,16);e(28,-10,16);c.strokeStyle="#222";c.lineWidth=5;c.beginPath();c.moveTo(-46,-34);c.lineTo(-14,-24);c.moveTo(46,-34);c.lineTo(14,-24);c.moveTo(-34,30);for(let x=-34;x<=34;x+=17)c.lineTo(x+8,x%34?40:24);c.stroke();
+    c.fillStyle="#4dabf7";c.fillRect(-96,-10,10,90);c.fillStyle="#ffa8a8";c.fillRect(-96,-18,10,10)}
+  else if(i===1){c.fillStyle=f?"#fff":"#9775fa";c.beginPath();c.moveTo(10,-30);c.lineTo(80,-125-Math.sin(G.t*.1)*15);c.lineTo(90,-20);c.fill();
+    for(let j=5;j>=0;j--){c.fillStyle=col;c.beginPath();c.arc(50+j*26,40+Math.sin(G.t*.08+j)*14,34-j*4,0,7);c.fill()}
+    c.fillStyle=col;c.beginPath();c.arc(-10,-5,56,0,7);c.fill();c.beginPath();c.moveTo(-40,-40);c.lineTo(-62,-100);c.lineTo(-18,-52);c.moveTo(20,-48);c.lineTo(34,-104);c.lineTo(40,-36);c.fill();
+    c.fillStyle="#37b24d";c.beginPath();c.ellipse(-52,18,38,24,0,0,7);c.fill();c.fillStyle="#ffe066";c.beginPath();c.arc(-24,-14,12,0,7);c.arc(8,-14,12,0,7);c.fill();c.fillStyle="#222";c.fillRect(-27,-22,6,16);c.fillRect(5,-22,6,16);
+    c.fillStyle="#fff";for(let x=-78;x<-30;x+=14){c.beginPath();c.moveTo(x,28);c.lineTo(x+6,40);c.lineTo(x+12,28);c.fill()}}
+  else if(i===2){c.fillStyle=col;c.beginPath();c.moveTo(0,-70);c.lineTo(-78,78);c.lineTo(78,78);c.fill();
+    c.fillStyle=f?"#fff":"#212529";c.beginPath();c.moveTo(0,-140);c.lineTo(-44,-62);c.lineTo(44,-62);c.fill();c.fillRect(-58,-66,116,10);c.fillStyle="#ffd43b";c.beginPath();c.arc(0,-96,7,0,7);c.fill();
+    c.fillStyle="#ffe8cc";c.beginPath();c.arc(0,-42,24,0,7);c.fill();c.fillStyle="#fff";c.beginPath();c.moveTo(-22,-34);c.lineTo(22,-34);c.lineTo(0,24);c.fill();
+    c.fillStyle="#f03e3e";c.fillRect(-12,-50,6,6);c.fillRect(6,-50,6,6);
+    c.strokeStyle="#8b5e34";c.lineWidth=6;c.beginPath();c.moveTo(-82,-30);c.lineTo(-92,88);c.stroke();
+    c.save();c.globalCompositeOperation="lighter";const g=c.createRadialGradient(-82,-38,0,-82,-38,26);g.addColorStop(0,"#fff");g.addColorStop(.4,S.bk[1]);g.addColorStop(1,"transparent");c.fillStyle=g;c.beginPath();c.arc(-82,-38,26+Math.sin(G.t*.2)*4,0,7);c.fill();c.restore()}
+  else if(i===3){c.fillStyle=col;c.beginPath();c.roundRect(-62,-54,124,136,26);c.fill();c.beginPath();c.arc(0,-82,42,0,7);c.fill();c.fillStyle=f?"#fff":"#ffd43b";c.beginPath();c.moveTo(-34,-112);c.lineTo(-26,-150);c.lineTo(-10,-120);c.lineTo(0,-158);c.lineTo(10,-120);c.lineTo(26,-150);c.lineTo(34,-112);c.fill();
+    e(-15,-86,12);e(15,-86,12);c.fillStyle="#e3fafc";c.fillRect(-48,-20,96,64);c.fillStyle="#0b7285";c.font="800 84px Caveat,cursive";c.textAlign="center";c.textBaseline="middle";c.fillText(Math.sin(G.t*.04)>0?";":",",0,16);c.textAlign="left";c.textBaseline="top";
+    c.fillStyle=col;c.fillRect(-88,-34,26,84);c.fillRect(62,-34,26,84);c.fillStyle="#ffd43b";c.beginPath();c.arc(-75,56,14,0,7);c.arc(75,56,14,0,7);c.fill()}
+  else{const a=G.t*.04;c.save();c.globalCompositeOperation="lighter";const gg=c.createRadialGradient(0,0,20,0,0,135);gg.addColorStop(0,S.bk[0]+"aa");gg.addColorStop(1,"transparent");c.fillStyle=gg;c.beginPath();c.arc(0,0,135,0,7);c.fill();c.restore();
+    c.strokeStyle=col;c.lineWidth=10;c.lineCap="round";for(let j=0;j<5;j++){c.beginPath();c.moveTo(-50+j*25,50);c.quadraticCurveTo(-50+j*25+Math.sin(G.t*.1+j)*20,85,-50+j*25+Math.sin(G.t*.1+j+1)*26,120);c.stroke()}c.lineCap="butt";
+    c.fillStyle=col;c.beginPath();c.arc(0,0,82,0,7);c.fill();c.fillStyle=f?"#fff":"#ffd43b";c.beginPath();c.moveTo(-50,-62);c.lineTo(-40,-112);c.lineTo(-20,-76);c.lineTo(0,-122);c.lineTo(20,-76);c.lineTo(40,-112);c.lineTo(50,-62);c.fill();
+    c.fillStyle="#fff";c.beginPath();c.ellipse(0,0,56,38,0,0,7);c.fill();const ix=Math.sin(a*3)*14;c.fillStyle="#e64980";c.beginPath();c.arc(ix,0,24,0,7);c.fill();c.fillStyle="#111";c.beginPath();c.ellipse(ix,0,7,22,0,0,7);c.fill();
+    c.fillStyle="#fff";c.font="800 34px Caveat,cursive";c.textBaseline="middle";c.textAlign="center";["?","!",",",";"].forEach((t,j)=>c.fillText(t,Math.cos(a*2+j*1.57)*118,Math.sin(a*2+j*1.57)*62-10));c.textAlign="left";c.textBaseline="top"}}
+function star(c,x,y,r,col){c.fillStyle=col;c.beginPath();c.moveTo(x,y-r);c.lineTo(x+r*.25,y-r*.25);c.lineTo(x+r,y);c.lineTo(x+r*.25,y+r*.25);c.lineTo(x,y+r);c.lineTo(x-r*.25,y+r*.25);c.lineTo(x-r,y);c.lineTo(x-r*.25,y-r*.25);c.fill()}
+function laser(c,x0,y0,x1,y1,w){const L=()=>{c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke()},g=c.createLinearGradient(x0,y0,x1+.01,y1);
+  g.addColorStop(0,"rgba(120,70,255,0)");g.addColorStop(.45,"#9775fa");g.addColorStop(.8,"#e599f7");g.addColorStop(1,"#fff");
+  c.lineCap="round";c.strokeStyle=g;c.globalAlpha=.5;c.lineWidth=w*2.8;L();c.globalAlpha=1;c.lineWidth=w;L();c.strokeStyle="#fff";c.lineWidth=w*.35;L();c.lineCap="butt";
+  for(let j=0;j<7;j++){const t=j/7;star(c,x0+(x1-x0)*t,y0+(y1-y0)*t+Math.sin(G.t*.4+j*1.7)*w*1.5,w*(.55+.4*Math.sin(G.t*.3+j)),COS[j%5])}
+  const h=c.createRadialGradient(x1,y1,0,x1,y1,w*3);h.addColorStop(0,"#fff");h.addColorStop(.4,"#da77f2");h.addColorStop(1,"transparent");c.fillStyle=h;c.beginPath();c.arc(x1,y1,w*3,0,7);c.fill()}
+function blackhole(c,x,y,r){c.save();c.globalCompositeOperation="lighter";
+  let g=c.createRadialGradient(x,y,r*.8,x,y,r*3);g.addColorStop(0,"rgba(151,117,250,.55)");g.addColorStop(1,"transparent");c.fillStyle=g;c.beginPath();c.arc(x,y,r*3,0,7);c.fill();
+  for(let j=0;j<3;j++){c.save();c.translate(x,y);c.rotate(TT()*(.12+j*.04)+j*1.1);c.scale(1,.32);c.strokeStyle=COS[j];c.lineWidth=Math.max(1,r*(.3-j*.07));c.beginPath();c.arc(0,0,r*(1.5+j*.35),0,7);c.stroke();c.restore()}
+  for(let j=0;j<6;j++){const a=TT()*.15+j*1.05,d=r*(1.7+.5*Math.sin(TT()*.1+j));star(c,x+Math.cos(a)*d,y+Math.sin(a)*d,Math.max(2,r*.18),COS[j%5])}
+  c.globalCompositeOperation="source-over";g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,"#000");g.addColorStop(.75,"#000");g.addColorStop(1,"#2b0a4d");c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,7);c.fill();
+  c.strokeStyle="#fff";c.lineWidth=1.5;c.globalAlpha=.8;c.beginPath();c.arc(x,y,r,0,7);c.stroke();c.restore()}
+function scary(c,e){const x=e.x,y=e.y,t=e.t,f=G.t;c.save();
+  const brow=(a,b,k)=>{c.strokeStyle="#111";c.lineWidth=3;c.beginPath();c.moveTo(x-a,y+b-k);c.lineTo(x-2,y+b+3);c.moveTo(x+a+1,y+b-k);c.lineTo(x+3,y+b+3);c.stroke()},
+  fang=(w,yy)=>{c.fillStyle="#111";c.fillRect(x-w,yy,w*2,4);c.fillStyle="#fff";for(const q of[-1,1]){c.beginPath();c.moveTo(x+q*w*.7-3,yy+3);c.lineTo(x+q*w*.7,yy+11);c.lineTo(x+q*w*.7+3,yy+3);c.fill()}};
+  if(t===0||t===2){brow(11,9,5);fang(9,y+19);c.fillStyle=t?"#7a0000":"#1b5e20";for(let j=-2;j<3;j++){c.beginPath();c.moveTo(x+j*8-4,y+7+Math.abs(j)*3);c.lineTo(x+j*8,y-4+Math.abs(j)*4);c.lineTo(x+j*8+4,y+7+Math.abs(j)*3);c.fill()}
+    if(t===2){c.fillStyle="#ffe066";c.beginPath();c.moveTo(x-14,y+8);c.lineTo(x-20,y-8);c.lineTo(x-7,y+3);c.moveTo(x+14,y+8);c.lineTo(x+20,y-8);c.lineTo(x+7,y+3);c.fill()}}
+  else if(t===1){c.fillStyle="#fff";for(const q of[-1,1]){c.beginPath();c.moveTo(x+q*5-2,y+21);c.lineTo(x+q*5,y+29);c.lineTo(x+q*5+2,y+21);c.fill()}
+    c.fillStyle="#343a40";for(const q of[-1,1]){c.beginPath();c.moveTo(x+q*5,y+5);c.lineTo(x+q*9,y-6);c.lineTo(x+q*10,y+6);c.fill()}
+    c.globalCompositeOperation="lighter";c.fillStyle="#f00";c.beginPath();c.arc(x-4,y+12,6,0,7);c.arc(x+4,y+12,6,0,7);c.fill()}
+  else if(t===3){c.fillStyle="#e03131";c.fillRect(x-10,y+8,20,6);c.fillStyle="#c92a2a";for(let j=-1;j<2;j++){c.beginPath();c.moveTo(x+j*9-4,y+2);c.lineTo(x+j*9,y-8);c.lineTo(x+j*9+4,y+2);c.fill()}
+    c.globalCompositeOperation="lighter";c.fillStyle="#ff6b6b";c.fillRect(x-10+((f>>2)%3)*6,y+8,6,6);c.globalCompositeOperation="source-over";brow(11,7,4)}
+  else{c.fillStyle="#495057";for(let j=-3;j<4;j++){c.beginPath();c.moveTo(x+j*7-3,y+19);c.lineTo(x+j*7,y+27);c.lineTo(x+j*7+3,y+19);c.fill()}
+    c.globalCompositeOperation="lighter";c.fillStyle="#f03e3e";c.beginPath();c.arc(x,y+9,5+Math.sin(f*.2)*1.5,0,7);c.fill()}
+  c.restore()}
+function bossFx(c,i){const t=G.t,p=1+Math.sin(t*.15)*.2;c.save();
+  const eye=(x,y,r)=>{c.globalCompositeOperation="lighter";const g=c.createRadialGradient(x,y,0,x,y,r*2.2);g.addColorStop(0,"#fff");g.addColorStop(.3,"#ff2b2b");g.addColorStop(1,"transparent");c.fillStyle=g;c.beginPath();c.arc(x,y,r*2.2*p,0,7);c.fill();c.globalCompositeOperation="source-over"},
+  teeth=(x0,x1,y,h)=>{c.fillStyle="#fff";for(let x=x0;x<x1;x+=12){c.beginPath();c.moveTo(x,y);c.lineTo(x+6,y+h);c.lineTo(x+12,y);c.fill()}},
+  horn=(x,y,dx,dy)=>{c.fillStyle="#2b1a1a";c.beginPath();c.moveTo(x-8,y);c.quadraticCurveTo(x+dx*.2,y+dy*.6,x+dx,y+dy);c.quadraticCurveTo(x+dx*.9,y+dy*.4,x+8,y);c.fill()},
+  brow=(x1,x2,y)=>{c.strokeStyle="#111";c.lineWidth=7;c.beginPath();c.moveTo(x1-16,y-12);c.lineTo(x1+14,y+4);c.moveTo(x2+16,y-12);c.lineTo(x2-14,y+4);c.stroke()};
+  if(i===0){horn(-60,-52,-34,-62);horn(60,-52,34,-62);brow(-28,28,-10);eye(-28,-10,10);eye(28,-10,10);teeth(-36,36,26,14)}
+  else if(i===1){for(let x=-40;x<60;x+=16)horn(x,-52+Math.abs(x)*.1,6,-26);eye(-24,-14,10);eye(8,-14,10);
+    c.globalCompositeOperation="lighter";const g=c.createLinearGradient(-60,34,-170,34);g.addColorStop(0,"#ffd43b");g.addColorStop(.5,"#ff6b00");g.addColorStop(1,"transparent");c.fillStyle=g;c.beginPath();c.moveTo(-60,28);c.lineTo(-175,18+Math.sin(t*.4)*14);c.lineTo(-170,56+Math.sin(t*.5)*10);c.lineTo(-60,44);c.fill()}
+  else if(i===2){eye(-9,-47,6);eye(9,-47,6);horn(-30,-62,-30,-40);horn(30,-62,30,-40);c.globalCompositeOperation="lighter";for(let j=0;j<6;j++){const a=t*.05+j;c.fillStyle=j%2?"#ff6b6b":"#be4bdb";c.beginPath();c.arc(Math.cos(a)*90,20+Math.sin(a*1.3)*70,6+3*Math.sin(t*.3+j),0,7);c.fill()}}
+  else if(i===3){brow(-15,15,-86);eye(-15,-86,8);eye(15,-86,8);c.fillStyle="#111";c.fillRect(-20,-66,40,5);teeth(-20,20,-62,9);horn(-62,-50,-46,-46);horn(62,-50,46,-46)}
+  else{horn(-60,-40,-70,-70);horn(60,-40,70,-70);horn(-30,-70,-30,-60);horn(30,-70,30,-60);eye(Math.sin(t*.12)*14,0,16);
+    c.globalCompositeOperation="lighter";const g=c.createRadialGradient(0,0,40,0,0,150*p);g.addColorStop(0,"transparent");g.addColorStop(.7,"rgba(255,30,60,.25)");g.addColorStop(1,"transparent");c.fillStyle=g;c.beginPath();c.arc(0,0,150*p,0,7);c.fill()}
+  c.restore()}
+let PVT=null;const TT=()=>PVT!==null?PVT:G.t,rn=q=>{const v=Math.sin(q*127.1+311.7)*43758.5453;return v-Math.floor(v)},
+LG=(c,x0,y0,x1,y1,st)=>{const g=c.createLinearGradient(x0,y0,x1,y1);for(const q of st)g.addColorStop(q[0],q[1]);return g},
+RG=(c,x,y,r0,r1,st)=>{const g=c.createRadialGradient(x,y,r0,x,y,r1);for(const q of st)g.addColorStop(q[0],q[1]);return g},
+bolt=(c,x0,y0,x1,y1,n,amp,sd)=>{c.beginPath();c.moveTo(x0,y0);const dx=x1-x0,dy=y1-y0,l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l;for(let k=1;k<n;k++){const u=k/n,o=(rn(sd+k*3.1)-.5)*amp;c.lineTo(x0+dx*u+nx*o,y0+dy*u+ny*o)}c.lineTo(x1,y1)};
+function atkDraw(c,i,x,y,r,d){if(i===0)return blackhole(c,x,y,r);
+  const A=AT[i],t=TT(),a=A.a,b=A.b,P2=6.2832,rl=Math.min(r,24);
+  c.save();c.globalCompositeOperation="lighter";c.translate(x,y);if(d<0)c.scale(-1,1);
+  c.fillStyle=RG(c,0,0,0,r*3,[[0,"#ffffff"],[.3,a+"cc"],[1,a+"00"]]);c.beginPath();c.arc(0,0,r*3,0,7);c.fill();
+  c.lineCap="round";c.lineJoin="round";
+  if(i===1){ /* komet bintang */
+    c.fillStyle=LG(c,0,0,-rl*6,0,[[0,b+"cc"],[.5,a+"66"],[1,a+"00"]]);c.beginPath();c.moveTo(0,-r*.9);
+    for(let k=0;k<=10;k++){const u=k/10;c.lineTo(-u*rl*6,-r*.9*(1-u)+Math.sin(t*.3+u*6)*r*.25*u)}
+    for(let k=10;k>=0;k--){const u=k/10;c.lineTo(-u*rl*6,r*.9*(1-u)+Math.sin(t*.3+u*6)*r*.25*u)}
+    c.closePath();c.fill();
+    const cl=[a,b,"#fff","#ff8ad8"];
+    for(let k=0;k<8;k++){const q=t*.16+k*P2/8,s=Math.sin(q);star(c,Math.cos(q)*r*2.1,s*r*.9,r*(.38+.14*s),cl[k%4])}
+    c.save();c.rotate(t*.08);star(c,0,0,r*1.7,b+"88");c.rotate(.785);star(c,0,0,r*1.25,"#fff");c.restore()}
+  else if(i===2){ /* laser kosmik */
+    const L=rl*7;c.strokeStyle=LG(c,-L,0,r*1.2,0,[[0,a+"00"],[.6,a+"aa"],[1,"#fff"]]);c.lineWidth=r*1.5;
+    c.beginPath();c.moveTo(-L,0);c.lineTo(r*1.2,0);c.stroke();
+    c.strokeStyle=LG(c,-L,0,r*1.2,0,[[0,b+"00"],[.5,b],[1,"#fff"]]);c.lineWidth=r*.55;c.stroke();
+    c.strokeStyle="#fff";c.lineWidth=r*.2;c.stroke();
+    for(let k=0;k<5;k++){const px=-((t*7+k*rl*1.6)%L);c.globalAlpha=1-Math.abs(px)/L;c.strokeStyle=b;c.lineWidth=r*.18;c.beginPath();c.ellipse(px,0,r*.25,r*.85,0,0,P2);c.stroke()}
+    c.globalAlpha=1;c.strokeStyle="#fff";c.lineWidth=r*.14;c.beginPath();c.moveTo(r*1.2,-r*2.2);c.lineTo(r*1.2,r*2.2);c.moveTo(r*1.2-r*1.5,0);c.lineTo(r*1.2+r*2.6,0);c.stroke();
+    star(c,r*1.2,0,r*1.6*(1+.15*Math.sin(t*.5)),"#fff")}
+  else if(i===3){ /* tebasan bulan sabit */
+    const cres=(o,al)=>{c.save();c.translate(o,0);c.globalAlpha=al;c.beginPath();c.arc(-r,0,r*2.6,-1.15,1.15);
+      c.quadraticCurveTo(-r*.3,0,-r+r*2.6*Math.cos(1.15),-r*2.6*Math.sin(1.15));c.closePath();
+      c.fillStyle=LG(c,-r*.2,0,r*1.6,0,[[0,a+"00"],[.45,a+"dd"],[1,"#fff"]]);c.fill();
+      c.beginPath();c.arc(-r,0,r*2.6,-1.15,1.15);c.strokeStyle=b;c.lineWidth=r*.35;c.stroke();c.strokeStyle="#fff";c.lineWidth=r*.12;c.stroke();c.restore()};
+    cres(-rl*2.6,.18);cres(-rl*1.3,.4);cres(0,1)}
+  else if(i===4){ /* cakar kilat */
+    for(let k=-1;k<2;k++){const fl=.55+.45*rn(Math.floor(t/2)+k*7),sx=-r*2.2,sy=k*r*1.2-r*1.6,ex=r*1.9,ey=k*r*1.2+r*1.5,mx=(sx+ex)/2+r*.5,my=(sy+ey)/2-r*.4;
+      c.globalAlpha=fl;c.beginPath();c.moveTo(sx,sy);c.quadraticCurveTo(mx,my-r*.5,ex,ey);c.quadraticCurveTo(mx-r*.2,my+r*.1,sx,sy);
+      c.fillStyle=LG(c,sx,sy,ex,ey,[[0,a+"00"],[.5,a],[1,"#fff"]]);c.fill();
+      c.strokeStyle=b;c.lineWidth=r*.1;c.beginPath();c.moveTo(sx,sy);c.quadraticCurveTo(mx,my-r*.5,ex,ey);c.stroke()}
+    c.globalAlpha=1;const sd=Math.floor(t/2)*5;bolt(c,-r*2,-r*1.8,r*2,r*1.8,6,r*.9,sd);c.strokeStyle=b;c.globalAlpha=.5;c.lineWidth=r*.35;c.stroke();
+    c.globalAlpha=1;c.strokeStyle="#fff";c.lineWidth=r*.12;c.stroke()}
+  else if(i===5){ /* shuriken bayangan */
+    const sh=(ang,al,sc)=>{c.save();c.globalAlpha=al;c.rotate(ang);c.beginPath();for(let k=0;k<8;k++){const rr=k%2?r*.6:r*1.9*sc,q=k*.7854;c.lineTo(Math.cos(q)*rr,Math.sin(q)*rr)}c.closePath();
+      c.fillStyle=RG(c,0,0,0,r*1.9,[[0,"#fff"],[.5,"#ced4da"],[1,"#868e96"]]);c.fill();c.strokeStyle=b;c.lineWidth=r*.2;c.stroke();c.restore()};
+    for(let k=3;k>=1;k--){c.save();c.translate(-k*rl*1.3,0);sh(t*.55-k*.8,.33/k,1-k*.12);c.restore()}
+    sh(t*.55,1,1);c.globalCompositeOperation="source-over";c.fillStyle="#15121f";c.beginPath();c.arc(0,0,r*.32,0,7);c.fill();
+    c.globalCompositeOperation="lighter";c.globalAlpha=.5+.5*Math.sin(t*.4);c.fillStyle=b;c.beginPath();c.arc(0,0,r*.2,0,7);c.fill()}
+  else if(i===6){ /* sengatan listrik */
+    const sd=Math.floor(t*.7)*13,pass=(w,col,al)=>{c.globalAlpha=al;c.strokeStyle=col;c.lineWidth=w;bolt(c,-rl*5.5,0,r*.4,0,9,r*2.2,sd);c.stroke()};
+    pass(r*.7,a,.35);pass(r*.3,b,1);pass(r*.1,"#fff",1);
+    for(let k=0;k<2;k++){const bx=-rl*(1.2+k*2),dr=k?1:-1;c.globalAlpha=.8;c.strokeStyle=b;c.lineWidth=r*.14;bolt(c,bx,0,bx-rl*1.2,dr*r*(1.6+rn(sd+k)),4,r*.7,sd+k*9);c.stroke()}
+    c.globalAlpha=1;c.fillStyle="#fff";c.beginPath();c.arc(0,0,r*.55,0,7);c.fill();
+    for(let k=0;k<3;k++){c.strokeStyle=k?a:b;c.lineWidth=r*.12;c.beginPath();const q=rn(sd+k*2)*P2;c.arc(0,0,r*(.9+k*.25),q,q+1.4);c.stroke()}}
+  else if(i===7){ /* bola meriam */
+    c.fillStyle=LG(c,0,0,-rl*5,0,[[0,"#fff3bf"],[.25,b+"dd"],[.6,a+"88"],[1,a+"00"]]);c.beginPath();c.moveTo(0,-r*.9);
+    for(let k=0;k<=8;k++){const u=k/8;c.lineTo(-u*rl*5,-r*.9*(1-u)-Math.sin(t*.7+k*1.3)*r*.3*u)}
+    for(let k=8;k>=0;k--){const u=k/8;c.lineTo(-u*rl*5,r*.9*(1-u)+Math.sin(t*.6+k*1.7)*r*.3*u)}c.closePath();c.fill();
+    c.globalCompositeOperation="source-over";c.fillStyle=RG(c,-r*.3,-r*.3,r*.1,r*1.1,[[0,"#868e96"],[.5,"#343a40"],[1,"#101014"]]);c.beginPath();c.arc(0,0,r,0,7);c.fill();
+    c.strokeStyle=a;c.lineWidth=r*.12;c.stroke();c.fillStyle="rgba(255,255,255,.7)";c.beginPath();c.arc(-r*.35,-r*.35,r*.2,0,7);c.fill();
+    c.globalCompositeOperation="lighter";const fx=-r*.6,fy=-r*1.0;c.strokeStyle="#c9a45c";c.lineWidth=r*.14;c.beginPath();c.moveTo(-r*.3,-r*.8);c.quadraticCurveTo(-r*.5,-r*1.1,fx,fy);c.stroke();
+    star(c,fx,fy,r*(.5+.2*Math.sin(t*.9)),"#fff");star(c,fx,fy,r*.9,b+"88")}
+  else if(i===8){ /* peri cahaya */
+    const cl=[b,a,"#fff"];
+    for(let k=0;k<9;k++){const u=k/9;star(c,-u*rl*4.5,Math.sin(t*.25+k*.9)*r*(.5+u*.6),r*(.55-u*.35),cl[k%3])}
+    for(const q of[-1,1]){c.save();c.rotate(q*(.6+.25*Math.sin(t*.5)));c.beginPath();c.ellipse(-r*.9,0,r*1.3,r*.55,0,0,P2);c.fillStyle=a+"55";c.fill();c.strokeStyle="#fff";c.lineWidth=r*.1;c.stroke();c.restore()}
+    c.fillStyle="#fff";c.beginPath();c.arc(0,0,r*.6,0,7);c.fill();
+    for(let k=0;k<3;k++){const q=t*.2+k*2.09;star(c,Math.cos(q)*r*1.3,Math.sin(q)*r*1.3,r*.3,b)}}
+  else{ /* semburan api */
+    const cl=["#fff3bf","#ffd43b",a,"#e8590c","#c92a2a"];
+    for(let k=9;k>=0;k--){const u=k/9;c.globalAlpha=1-u*.6;c.fillStyle=cl[Math.min(4,k>>1)];c.beginPath();
+      c.arc(-k*rl*.7,Math.sin(t*.5+k*1.3)*r*.35-k*rl*.05,r*(1.15-u*.75)*(1+.12*Math.sin(t*.8+k)),0,7);c.fill()}
+    c.globalAlpha=1;c.fillStyle=b+"aa";
+    for(let k=0;k<3;k++){c.beginPath();c.moveTo(-r*.3-k*rl*.8,-r*.5);c.quadraticCurveTo(-r*.8-k*rl*.8,-r*(1.6+.5*Math.sin(t*.7+k*2)),-r*1.3-k*rl*.8,-r*.2);c.fill()}}
+  c.restore()}
+function drawPt(c,P){for(const q of P){const u=Math.max(q.l/q.m,0);c.globalAlpha=u;
+  if(q.k==="r"){c.strokeStyle=q.c;c.lineWidth=1+4*u;c.beginPath();c.arc(q.x,q.y,q.z*(1-u)+4,0,7);c.stroke()}
+  else if(q.k==="l"){c.strokeStyle=q.c;c.lineWidth=.8+2.5*u;c.lineCap="round";c.beginPath();c.moveTo(q.x,q.y);c.lineTo(q.x-q.vx*3,q.y-q.vy*3);c.stroke()}
+  else if(q.k==="s")star(c,q.x,q.y,(q.z||4)*(.4+u),q.c);
+  else{c.fillStyle=q.c;c.beginPath();c.arc(q.x,q.y,q.z?q.z*(.3+u):2+3*u,0,7);c.fill()}}
+  c.globalAlpha=1}
+function atkTrail(P,i,x,y,r,vx){if(i===0)return;const A=AT[i],d=vx<0?-1:1,R=Math.random,a=A.a,b=A.b,w=o=>P.push(Object.assign({x,y,vx:0,vy:0,l:22,m:22,c:a},o));
+  if(i===1)w({k:"s",z:5,x:x-d*R()*r*3,y:y+(R()-.5)*r*2.6,vx:-d*.8,vy:(R()-.5)*1.4,c:[a,b,"#fff","#ff8ad8"][R()*4|0],l:34,m:34});
+  else if(i===2)w({x:x-d*R()*r*6,y:y+(R()-.5)*r*.9,vy:(R()-.5)*1.6,c:R()<.5?a:"#fff",z:3,l:18,m:18});
+  else if(i===3){if(R()<.8)w({k:"s",z:3,x:x-d*R()*r*2,y:y+(R()-.5)*r*4.6,vx:-d*(1+R()*2),c:R()<.5?a:b,l:20,m:20})}
+  else if(i===4)w({k:"l",x:x+(R()-.5)*r*3,y:y+(R()-.5)*r*3,vx:-d*(2+R()*3),vy:(R()-.5)*4,c:R()<.5?a:b,l:10,m:10});
+  else if(i===5)w({vx:-d*1.5,vy:(R()-.5)*.8,c:R()<.35?b:"#adb5bd",z:4,l:20,m:20});
+  else if(i===6)w({k:"l",x:x-d*R()*r*5,y:y+(R()-.5)*r*2,vx:(R()-.5)*3,vy:(R()-.5)*3,c:R()<.5?b:"#fff",l:8,m:8});
+  else if(i===7)w({x:x-d*r*.9,y:y+(R()-.5)*r*.8,vx:-d*(1+R()*1.5),vy:-.4-R()*.8,c:["#ffd43b",a,"#ff6b6b"][R()*3|0],z:7,l:30,m:30,g:-.01});
+  else if(i===8)w({k:"s",z:4,x:x-d*R()*r*3,y:y+(R()-.5)*r*2,vx:-d*.5,vy:.4+R()*.6,c:R()<.5?a:b,l:36,m:36,g:.02});
+  else w({x:x-d*R()*r*2,y:y+(R()-.5)*r,vx:-d*(.5+R()),vy:-.8-R()*1.2,c:[a,b,"#ff6b6b"][R()*3|0],z:6,l:24,m:24,g:-.03})}
+function atkHit(P,i,x,y,lv){const A=AT[i],R=Math.random,cl=[A.a,A.b,"#fff"],n=[8,16,30][lv],sp=[3,5.5,9][lv],rg=[36,66,120][lv];
+  P.push({k:"r",x,y,vx:0,vy:0,l:20,m:20,c:A.b,z:rg});if(lv>1)P.push({k:"r",x,y,vx:0,vy:0,l:30,m:30,c:A.a,z:rg*1.4});
+  for(let j=0;j<n;j++){const an=R()*6.2832,v=(.4+R())*sp,o={x,y,vx:Math.cos(an)*v,vy:Math.sin(an)*v,l:26+R()*20,m:46,c:cl[j%3],k:"s",z:3+R()*3};
+    if(i===2||i===3||i===4||i===6){o.k="l";o.l=14+R()*8;o.m=22}
+    else if(i===7||i===9){o.k="c";o.z=5+R()*7;o.g=-.06;o.vx*=.7;o.vy*=.7}
+    else if(i===8){o.vy-=1.2;o.g=-.03}
+    else if(i===5)o.g=.12;
+    P.push(o)}}
+/* pratinjau efek di kartu avatar */
+function avPreview(){const S=[...document.querySelectorAll("canvas[data-pv]")].map(cv=>({cv,c:cv.getContext("2d"),P:[],f:(Math.random()*40)|0}));if(!S.length)return;
+  const tick=()=>{if(!S[0].cv.isConnected){PVT=null;return}
+    for(const s of S){const c=s.c,i=+s.cv.dataset.pv,A=AT[i],W=s.cv.width,H=s.cv.height,my=H/2,tx=W-34,f=s.f++%130;PVT=s.f;
+      c.globalCompositeOperation="source-over";c.globalAlpha=1;c.clearRect(0,0,W,H);
+      c.fillStyle=LG(c,0,0,W,H,[[0,"#1b1538"],[1,"#2e1646"]]);c.beginPath();c.roundRect(0,0,W,H,12);c.fill();
+      for(let k=0;k<14;k++){c.globalAlpha=.3+.4*Math.sin(s.f*.05+k*2.1);c.fillStyle="#fff";c.fillRect(rn(k)*W,rn(k+40)*H,1.6,1.6)}c.globalAlpha=1;
+      if(f<24){const rr=3+f*.3;atkDraw(c,i,26,my,rr*A.s,1);if(f%2===0){const an=Math.random()*6.2832,dd=26+Math.random()*16;s.P.push({k:"s",z:3,x:26+Math.cos(an)*dd,y:my+Math.sin(an)*dd,vx:-Math.cos(an)*dd/12,vy:-Math.sin(an)*dd/12,l:12,m:12,c:Math.random()<.5?A.a:A.b})}}
+      else if(f<84){const u=(f-24)/60,x=26+u*(tx-26);if(f===24)atkHit(s.P,i,26,my,0);const rr=10*A.s;atkDraw(c,i,x,my,rr,1);atkTrail(s.P,i,x,my,rr,1);atkTrail(s.P,i,x,my,rr,1)}
+      else if(f===84)atkHit(s.P,i,tx,my,2);
+      /* musuh sasaran */
+      if(f<84||f>108){const al=f<84?1:Math.min((f-108)/14,1),sh=f>=80&&f<84?(Math.random()-.5)*3:0;c.globalAlpha=al;c.fillStyle="#c92a2a";c.beginPath();c.arc(tx+sh,my,11,Math.PI,0);c.lineTo(tx+sh+11,my+11);c.lineTo(tx+sh-11,my+11);c.fill();
+        c.fillStyle="#fff";c.fillRect(tx+sh-6,my-5,4,5);c.fillRect(tx+sh+2,my-5,4,5);c.fillStyle="#15121f";c.fillRect(tx+sh-5,my-3,2,3);c.fillRect(tx+sh+3,my-3,2,3);c.globalAlpha=1}
+      for(const q of s.P){q.x+=q.vx;q.y+=q.vy;q.l--;if(q.g)q.vy+=q.g}s.P=s.P.filter(q=>q.l>0);
+      c.globalCompositeOperation="lighter";drawPt(c,s.P);c.globalCompositeOperation="source-over"}
+    PVT=null;requestAnimationFrame(tick)};tick()}
+function hudE(c){c.save();const A=AT[G.av],n=G.nr;c.fillStyle="#0008";c.fillRect(14,92,160,16);c.fillStyle=n<A.c?"#fa5252":A.a;c.fillRect(16,94,156*n/100,12);c.fillStyle="#fff";c.fillRect(16+156*A.c/100-1,92,2,16);c.font="800 13px Nunito,sans-serif";c.fillText("⚡ "+A.n+" "+(n|0)+"%",14,112);if(G.nf>0){c.textAlign="center";c.fillText("Energi kurang! Tunggu pulih, ambil koin, atau injak musuh",400,236)}c.restore()}
+function drawFx(c){c.globalCompositeOperation="lighter";
+  drawPt(c,G.pt);
+  c.globalAlpha=1;
+  if(G.ch>5)atkDraw(c,G.av,G.p.x+14+G.p.f*34,G.p.y+16,(2+G.ch*(G.ch>=45?.4:.25))*AT[G.av].s,G.p.f);
+  if(G.ch>=45){const q=(G.t%20)/20;c.globalAlpha=1-q;c.strokeStyle=AT[G.av].b;c.lineWidth=3;c.beginPath();c.arc(G.p.x+14+G.p.f*34,G.p.y+16,24+q*34,0,7);c.stroke();c.globalAlpha=1}
+  for(const b of G.bl)atkDraw(c,G.av,b.x,b.y,b.r,b.vx)
+  for(const f of G.fx){
+    if(f.o==="p"){atkDraw(c,G.av,f.x,f.y,f.r*(.7+.6*Math.min(f.t/f.m,1))*AT[G.av].s,1);continue}
+    const g=c.createRadialGradient(f.x,f.y,0,f.x,f.y,f.r*2.4);g.addColorStop(0,"#fff");g.addColorStop(.35,f.c[0]);g.addColorStop(1,"transparent");c.fillStyle=g;c.beginPath();c.arc(f.x,f.y,f.r*2.4,0,7);c.fill();
+    const a=G.t*.3;c.strokeStyle=f.c[1];c.fillStyle=f.c[1];c.lineWidth=3;
+    if(G.i===0){c.beginPath();c.arc(f.x,f.y,f.r*(1+.3*Math.sin(G.t*.5)),0,7);c.stroke()}
+    else if(G.i===1){for(let j=0;j<3;j++){c.beginPath();c.arc(f.x+Math.cos(a+j*2.1)*18,f.y+Math.sin(a+j*2.1)*18,5,0,7);c.fill()}}
+    else if(G.i===2){c.beginPath();for(let j=0;j<4;j++){c.moveTo(f.x,f.y);c.lineTo(f.x+Math.cos(a+j*1.57)*28,f.y+Math.sin(a+j*1.57)*28)}c.stroke()}
+    else if(G.i===3){c.save();c.translate(f.x,f.y);c.rotate(a);c.strokeRect(-14,-14,28,28);c.restore()}
+    else{c.beginPath();c.arc(f.x,f.y,22,0,7);c.stroke();star(c,f.x,f.y,26,f.c[2])}}
+  c.globalAlpha=1;c.globalCompositeOperation="source-over"}
+
+/* ---------- Latar stage yang hidup ---------- */
+const md=(k,n)=>((k%n)+n)%n,lay=(cam,f,sp,sd,fn)=>{const off=cam*f;for(let k=Math.floor(off/sp)-1;k<=Math.ceil((off+820)/sp)+1;k++)fn(k*sp-off+(rn(k+sd)-.5)*sp*.5,k,rn(k*3.7+sd*1.3))};
+function crys(c,x,y,h,w,hue,T,k){const p=.6+.4*Math.sin(T*.05+k);c.globalCompositeOperation="lighter";c.fillStyle=RG(c,x,y-h*.5,0,h*1.2,[[0,`hsla(${hue},90%,65%,${.45*p})`],[1,`hsla(${hue},90%,65%,0)`]]);c.beginPath();c.arc(x,y-h*.5,h*1.2,0,7);c.fill();
+  c.globalCompositeOperation="source-over";c.fillStyle=`hsl(${hue},75%,${45+15*p}%)`;c.beginPath();c.moveTo(x-w,y);c.lineTo(x-w*.7,y-h*.7);c.lineTo(x,y-h);c.lineTo(x+w*.7,y-h*.7);c.lineTo(x+w,y);c.closePath();c.fill();
+  c.fillStyle="rgba(255,255,255,.35)";c.beginPath();c.moveTo(x-w*.3,y);c.lineTo(x-w*.2,y-h*.8);c.lineTo(x,y-h);c.lineTo(x,y);c.closePath();c.fill()}
+function stageSky(c,i,S,cam,T){
+  const g=c.createLinearGradient(0,0,0,420);g.addColorStop(0,S.sky[0]);g.addColorStop(1,S.sky[1]);c.fillStyle=g;c.fillRect(0,0,800,420);c.save();
+  if(i===0){c.globalCompositeOperation="lighter";c.fillStyle=RG(c,660,70,10,170,[[0,"rgba(255,247,194,.8)"],[1,"rgba(255,247,194,0)"]]);c.fillRect(440,0,360,250);
+    for(let k=0;k<12;k++){const a0=T*.004+k*.5236;c.fillStyle="rgba(255,244,170,.13)";c.beginPath();c.moveTo(660,70);c.arc(660,70,280,a0,a0+.17);c.closePath();c.fill()}
+    c.globalCompositeOperation="source-over";c.fillStyle="#fff8c4";c.beginPath();c.arc(660,70,34,0,7);c.fill();
+    for(let k=0;k<6;k++){const cx=(((k*190+T*(.12+.07*(k%3))-cam*.03)%1000)+1000)%1000-120,cy=36+((k*37)%90),q=.8+(k%3)*.3;c.fillStyle="rgba(255,255,255,.85)";c.beginPath();c.arc(cx,cy,18*q,0,7);c.arc(cx+20*q,cy-9*q,22*q,0,7);c.arc(cx+42*q,cy,17*q,0,7);c.ellipse(cx+21*q,cy+8*q,34*q,10*q,0,0,7);c.fill()}}
+  else if(i===1){for(let k=0;k<46;k++){const x=((rn(k)*900-cam*.05)%900+900)%900-50,y=rn(k+60)*250;c.globalAlpha=(.4+.6*Math.abs(Math.sin(T*.03+k)))*.7;c.fillStyle=k%3?"#b197fc":"#66d9e8";c.fillRect(x,y,2,2)}
+    c.globalAlpha=1;c.globalCompositeOperation="lighter";c.fillStyle=RG(c,420+Math.sin(T*.01)*40,170,0,270,[[0,"rgba(151,117,250,.30)"],[1,"rgba(151,117,250,0)"]]);c.fillRect(0,0,800,420)}
+  else if(i===2){c.globalCompositeOperation="lighter";c.fillStyle=RG(c,540,215,0,320,[[0,"rgba(255,200,90,.65)"],[.4,"rgba(255,120,40,.25)"],[1,"rgba(255,90,20,0)"]]);c.fillRect(0,0,800,420);
+    c.globalCompositeOperation="source-over";c.fillStyle="#fff2b0";c.beginPath();c.arc(540,215,58,0,7);c.fill();
+    for(let k=0;k<4;k++){const x=((k*260+T*.15)%1100)-150;c.fillStyle="rgba(90,40,30,.33)";c.beginPath();c.ellipse(x,40+k*26,95,15,0,0,7);c.fill()}
+    c.strokeStyle="#3b1d12";c.lineWidth=2;c.lineCap="round";for(let k=0;k<5;k++){const x=((k*210+T*.7)%1000)-100,y=70+k*18+Math.sin(T*.05+k)*8,fl=Math.sin(T*.3+k)*5;c.beginPath();c.moveTo(x-10,y-fl);c.lineTo(x,y+2);c.lineTo(x+10,y-fl);c.stroke()}}
+  else if(i===3){c.globalCompositeOperation="lighter";c.lineWidth=2.5;for(let j=0;j<3;j++){c.setLineDash([8+j*4,10]);c.lineDashOffset=-T*(j%2?-.5:.7);c.strokeStyle=`rgba(255,255,255,${.55-j*.12})`;c.beginPath();c.arc(640,90,30+j*17,0,7);c.stroke()}
+    c.setLineDash([]);c.fillStyle=RG(c,640,90,0,34,[[0,"rgba(255,255,255,.8)"],[1,"rgba(255,255,255,0)"]]);c.beginPath();c.arc(640,90,34,0,7);c.fill();
+    c.globalCompositeOperation="source-over";const ch=[".",",",";",":","!","?","\"","(",")","-"];c.fillStyle="#fff";c.textAlign="center";
+    for(let k=0;k<10;k++){const x=((k*97+T*.2*(1+k%3*.4)-cam*.04)%900+900)%900-40,y=30+((k*53)%160)+Math.sin(T*.02+k)*10;c.globalAlpha=.22;c.font=`800 ${36+k%3*14}px Nunito,sans-serif`;c.fillText(ch[k],x,y)}}
+  else{c.globalCompositeOperation="lighter";const nb=[[200,120,"rgba(255,80,200,.20)"],[520,230,"rgba(80,140,255,.22)"],[700,60,"rgba(60,220,200,.16)"]];
+    nb.forEach((q,k)=>{const x=q[0]+Math.sin(T*.005+k*2)*30;c.fillStyle=RG(c,x,q[1],0,230,[[0,q[2]],[1,"rgba(0,0,0,0)"]]);c.fillRect(0,0,800,420)});
+    for(let b=0;b<2;b++){c.strokeStyle=b?"rgba(255,120,220,.10)":"rgba(100,255,200,.10)";c.lineWidth=26;c.beginPath();for(let x=0;x<=800;x+=20)c.lineTo(x,60+b*34+Math.sin(x/90+T*.02+b*2)*22);c.stroke()}
+    c.globalCompositeOperation="source-over";for(let l=0;l<3;l++)for(let k=0;k<28;k++){const x=((rn(k+l*50)*900-cam*(.02+l*.03))%900+900)%900-50,y=rn(k+l*50+200)*330;c.globalAlpha=.35+.6*Math.abs(Math.sin(T*.03+k+l));c.fillStyle="#fff";c.fillRect(x,y,1+l*.6,1+l*.6)}
+    c.globalAlpha=1;c.save();c.translate(610,120);c.rotate(-.35);c.strokeStyle="rgba(255,214,255,.55)";c.lineWidth=7;c.beginPath();c.ellipse(0,0,80,17,0,0,7);c.stroke();
+    c.fillStyle=RG(c,-14,-14,4,50,[[0,"#f7b2ff"],[.55,"#7048e8"],[1,"#1d1450"]]);c.beginPath();c.arc(0,0,46,0,7);c.fill();c.beginPath();c.ellipse(0,0,80,17,0,0,Math.PI);c.stroke();c.restore();
+    c.fillStyle=RG(c,150,76,2,18,[[0,"#fff"],[1,"#8a7fb8"]]);c.beginPath();c.arc(150,80,16,0,7);c.fill();
+    const u=(T%260)/55;if(u<1){const x=720-u*520,y=30+u*170;c.globalCompositeOperation="lighter";c.strokeStyle=LG(c,x,y,x+110,y-60,[[0,"rgba(255,255,255,.9)"],[1,"rgba(255,255,255,0)"]]);c.lineWidth=2.5;c.beginPath();c.moveTo(x,y);c.lineTo(x+110,y-60);c.stroke()}}
+  c.restore()}
+function stageMid(c,i,S,cam,T){c.save();
+  if(i===0){lay(cam,.35,130,1,(x,k,r)=>{const h=60+r*50,sw=Math.sin(T*.02+k)*2;c.fillStyle="rgba(43,107,56,.55)";c.fillRect(x-4,GY-h,8,h);for(let j=0;j<3;j++){c.beginPath();c.arc(x+(j-1)*16+sw,GY-h-4+Math.abs(j-1)*10,22-Math.abs(j-1)*4,0,7);c.fill()}});
+    lay(cam,.6,200,2,(x,k,r)=>{const h=90+r*70,sw=Math.sin(T*.025+k*2)*3;c.fillStyle="#5c3b20";c.fillRect(x-7,GY-h,14,h);c.fillStyle="rgba(42,122,64,.9)";[[0,0,40],[-30,18,30],[30,18,30],[0,-22,30]].forEach(q=>{c.beginPath();c.arc(x+q[0]+sw*(1-q[1]/40),GY-h+q[1]-10,q[2],0,7);c.fill()});c.fillStyle="rgba(190,255,150,.25)";c.beginPath();c.arc(x-10+sw,GY-h-24,18,0,7);c.fill()})}
+  else if(i===1){lay(cam,.25,80,4,(x,k,r)=>{c.fillStyle="#2a1d4d";c.beginPath();c.moveTo(x-18,0);c.lineTo(x,30+r*70);c.lineTo(x+18,0);c.fill()});
+    lay(cam,.45,120,5,(x,k,r)=>{const h=40+r*90;c.fillStyle="#1c1238";c.beginPath();c.moveTo(x-26,0);c.lineTo(x+4,h);c.lineTo(x+26,0);c.fill();c.fillStyle="rgba(177,151,252,.6)";c.beginPath();c.arc(x+4,h+((T*.8+k*30)%60)*.4,2.5,0,7);c.fill()});
+    lay(cam,.5,170,6,(x,k,r)=>{const hue=[190,285,150][md(k,3)];crys(c,x,GY,40+r*40,10,hue,T,k);crys(c,x+16,GY,24+r*20,7,hue+20,T,k+1);crys(c,x-14,GY,20+r*16,6,hue-15,T,k+2)})}
+  else if(i===2){lay(cam,.3,420,7,(x,k,r)=>{const h=120+r*70;c.fillStyle="#4a2217";c.beginPath();c.moveTo(x-150,GY);c.lineTo(x-34,GY-h);c.lineTo(x+34,GY-h);c.lineTo(x+150,GY);c.fill();
+      c.globalCompositeOperation="lighter";c.fillStyle=RG(c,x,GY-h,0,70,[[0,`rgba(255,150,40,${.55+.25*Math.sin(T*.07+k)})`],[1,"rgba(255,90,20,0)"]]);c.beginPath();c.arc(x,GY-h,70,0,7);c.fill();
+      c.strokeStyle="rgba(255,120,30,.6)";c.lineWidth=3;for(let j=-1;j<2;j++){c.beginPath();c.moveTo(x+j*12,GY-h+4);c.lineTo(x+j*38+Math.sin(T*.05+j)*2,GY-h*.45);c.lineTo(x+j*60,GY-4);c.stroke()}
+      c.globalCompositeOperation="source-over";for(let j=0;j<5;j++){const u=(T*.012+j/5+r)%1;c.fillStyle=`rgba(70,50,50,${.5*(1-u)})`;c.beginPath();c.arc(x+u*60+Math.sin(j+T*.02)*8,GY-h-u*110,10+u*24,0,7);c.fill()}});
+    lay(cam,.55,160,8,(x,k,r)=>{const h=40+r*60;c.fillStyle="#2e130b";c.beginPath();c.moveTo(x-22,GY);c.lineTo(x-4,GY-h);c.lineTo(x+4,GY-h+8);c.lineTo(x+24,GY);c.fill();c.strokeStyle="rgba(255,110,30,.45)";c.lineWidth=1.5;c.beginPath();c.moveTo(x-4,GY-h);c.lineTo(x-22,GY);c.stroke()})}
+  else if(i===3){lay(cam,.3,90,10,(x,k,r)=>{const w=44+r*30,h=90+rn(k+9)*110;c.fillStyle="rgba(8,70,84,.75)";c.fillRect(x-w/2,GY-h,w,h);
+      for(let a=0;a<Math.floor((h-18)/14);a++)for(let b=0;b<Math.floor((w-12)/11);b++)if(rn(a*13+b*7+k*3+Math.floor(T/50))>.55){c.fillStyle=rn(a+b*5+k)>.5?"#ffd43b":"#66d9e8";c.globalAlpha=.7;c.fillRect(x-w/2+6+b*11,GY-h+8+a*14,5,7);c.globalAlpha=1}});
+    lay(cam,.55,170,11,(x,k,r)=>{const w=38+r*20,h=130+rn(k+4)*90;c.fillStyle="#06323d";c.fillRect(x-w/2,GY-h,w,h);c.fillStyle="#0b4f5c";c.fillRect(x-w/2,GY-h,4,h);c.fillRect(x-1,GY-h-26,2,26);
+      c.globalCompositeOperation="lighter";c.fillStyle=Math.floor(T/25+k)%2?"rgba(255,70,70,.95)":"rgba(255,70,70,.2)";c.beginPath();c.arc(x,GY-h-27,3,0,7);c.fill();
+      c.save();c.translate(x,GY-h-8);c.rotate(Math.sin(T*.02+k)*.8-1.57);c.fillStyle=LG(c,0,0,110,0,[[0,"rgba(102,217,232,.35)"],[1,"rgba(102,217,232,0)"]]);c.beginPath();c.moveTo(0,0);c.lineTo(110,-22);c.lineTo(110,22);c.fill();c.restore();
+      c.fillStyle="rgba(102,217,232,.5)";for(let a=0;a<Math.floor(h/22);a++)c.fillRect(x-w/2+8,GY-h+10+a*22,w-16,2);c.globalCompositeOperation="source-over"})}
+  else{c.globalAlpha=.55;lay(cam,.4,210,12,(x,k,r)=>{const y=50+r*120+Math.sin(T*.02+k)*10,q=10+r*16;c.save();c.translate(x,y);c.rotate(T*.01*(k%2?1:-1)+k);c.fillStyle="#4a3d7a";c.beginPath();for(let j=0;j<7;j++){const rr=q*(.75+.3*rn(k*7+j));c.lineTo(Math.cos(j*.8976)*rr,Math.sin(j*.8976)*rr)}c.closePath();c.fill();c.strokeStyle="rgba(200,170,255,.6)";c.lineWidth=1.5;c.stroke();c.fillStyle="rgba(0,0,0,.25)";c.beginPath();c.arc(q*.2,-q*.1,q*.25,0,7);c.fill();c.restore()})}
+  c.restore()}
+function stageGround(c,i,S,cam,T){c.save();
+  if(i===0){lay(cam,1,10,3,(x,k,r)=>{const sw=Math.sin(T*.06+k)*3,h=7+r*9;c.strokeStyle=r>.5?"#56c26b":"#2b6b38";c.lineWidth=2;c.beginPath();c.moveTo(x,GY+1);c.quadraticCurveTo(x+sw*.5,GY-h*.6,x+sw,GY-h);c.stroke();if(r>.9){c.fillStyle=["#ff8787","#ffd43b","#fff","#da77f2"][md(k,4)];c.beginPath();c.arc(x+sw,GY-h,3.2,0,7);c.fill()}});c.fillStyle="rgba(255,255,255,.08)";c.fillRect(0,GY+8,800,3)}
+  else if(i===1){c.globalCompositeOperation="lighter";c.fillStyle="rgba(177,151,252,.35)";c.fillRect(0,GY-2,800,3);lay(cam,1,26,5,(x,k,r)=>{const p=.5+.5*Math.sin(T*.06+k);c.fillStyle=RG(c,x,GY+16+r*50,0,8,[[0,`hsla(${[190,285,150][md(k,3)]},90%,70%,${.8*p})`],[1,"rgba(0,0,0,0)"]]);c.beginPath();c.arc(x,GY+16+r*50,8,0,7);c.fill()})}
+  else if(i===2){c.globalCompositeOperation="lighter";c.fillStyle=LG(c,0,GY-8,0,GY+6,[[0,"rgba(255,120,30,0)"],[1,"rgba(255,120,30,.35)"]]);c.fillRect(0,GY-8,800,14);
+    lay(cam,1,64,9,(x,k,r)=>{c.strokeStyle=`rgba(255,${120+r*80|0},30,${.5+.3*Math.sin(T*.08+k)})`;c.lineWidth=2.5;c.beginPath();c.moveTo(x,GY+8);c.lineTo(x+10,GY+24);c.lineTo(x-4,GY+40);c.lineTo(x+12,GY+60);c.stroke()})}
+  else if(i===3){c.globalCompositeOperation="lighter";c.strokeStyle="rgba(255,255,255,.6)";c.lineWidth=2;c.beginPath();c.moveTo(0,GY+1);c.lineTo(800,GY+1);c.stroke();c.strokeStyle="rgba(102,217,232,.5)";c.lineWidth=1.5;
+    for(const y of[GY+14,GY+32,GY+56]){c.beginPath();c.moveTo(0,y);c.lineTo(800,y);c.stroke()}lay(cam,1,44,11,x=>{c.beginPath();c.moveTo(x,GY+8);c.lineTo(x+(x-400)*.45,GY+80);c.stroke()})}
+  else{c.globalCompositeOperation="lighter";c.fillStyle="rgba(150,120,255,.4)";c.fillRect(0,GY-2,800,3);lay(cam,1,22,13,(x,k,r)=>{c.globalAlpha=.4+.6*Math.abs(Math.sin(T*.04+k));c.fillStyle=k%2?"#66d9e8":"#ff8ad8";c.fillRect(x,GY+10+r*60,2,2)})}
+  c.restore()}
+function stageFg(c,i,cam,T){c.save();c.globalCompositeOperation="lighter";
+  if(i===0){for(let k=0;k<4;k++){const x=120+k*210+Math.sin(T*.01+k)*30;c.fillStyle=LG(c,x,0,x-90,420,[[0,"rgba(255,246,170,.15)"],[1,"rgba(255,246,170,0)"]]);c.beginPath();c.moveTo(x-18,0);c.lineTo(x+22,0);c.lineTo(x-70,420);c.lineTo(x-150,420);c.fill()}
+    for(let k=0;k<16;k++){const x=((k*97+T*.25*(1+k%3*.3)-cam*.4)%860+860)%860-30,y=120+((k*53)%200)+Math.sin(T*.04+k)*14,p=.5+.5*Math.sin(T*.08+k*2);c.fillStyle=RG(c,x,y,0,9,[[0,`rgba(255,244,140,${.9*p})`],[1,"rgba(255,244,140,0)"]]);c.beginPath();c.arc(x,y,9,0,7);c.fill()}
+    c.globalCompositeOperation="source-over";for(let k=0;k<8;k++){const x=((k*131+T*.4-cam*.3)%860+860)%860-30,y=((T*.6+k*70)%460)-20;c.save();c.translate(x+Math.sin(T*.05+k)*20,y);c.rotate(T*.04+k);c.fillStyle=k%2?"#f08c00":"#8ce99a";c.globalAlpha=.7;c.beginPath();c.ellipse(0,0,5,2.5,0,0,7);c.fill();c.restore()}}
+  else if(i===1){for(let k=0;k<2;k++){const x=200+k*380+Math.sin(T*.012+k)*20;c.fillStyle=LG(c,x,0,x,420,[[0,"rgba(177,151,252,.16)"],[1,"rgba(177,151,252,0)"]]);c.beginPath();c.moveTo(x-20,0);c.lineTo(x+30,0);c.lineTo(x+80,420);c.lineTo(x-60,420);c.fill()}
+    for(let k=0;k<24;k++){const x=((k*71+Math.sin(T*.01+k)*40-cam*.35)%860+860)%860-30,y=(((k*37-T*.3*(.5+k%3*.3))%420)+420)%420,q=2+k%3;c.fillStyle=RG(c,x,y,0,q*3,[[0,k%2?"rgba(102,217,232,.9)":"rgba(255,138,216,.9)"],[1,"rgba(0,0,0,0)"]]);c.beginPath();c.arc(x,y,q*3,0,7);c.fill()}
+    c.globalCompositeOperation="source-over";for(let k=0;k<3;k++){const x=((k*300+T*.2-cam*.3)%1100)-150;c.fillStyle="rgba(200,180,255,.07)";c.beginPath();c.ellipse(x,380,170,30,0,0,7);c.fill()}}
+  else if(i===2){c.fillStyle=LG(c,0,280,0,420,[[0,"rgba(255,90,20,0)"],[1,"rgba(255,90,20,.16)"]]);c.fillRect(0,280,800,140);
+    for(let k=0;k<34;k++){const x=((k*61+Math.sin(T*.03+k)*30-cam*.5)%860+860)%860-30,y=420-((T*(.6+k%4*.3)+k*47)%460),q=1.5+k%3;c.fillStyle=RG(c,x,y,0,q*3,[[0,k%2?"rgba(255,220,100,.95)":"rgba(255,120,40,.95)"],[1,"rgba(255,90,20,0)"]]);c.beginPath();c.arc(x,y,q*3,0,7);c.fill()}}
+  else if(i===3){c.fillStyle=LG(c,0,0,0,420,[[0,"rgba(102,217,232,0)"],[(T%240)/240,"rgba(102,217,232,.10)"],[Math.min(1,(T%240)/240+.03),"rgba(102,217,232,0)"],[1,"rgba(102,217,232,0)"]]);c.fillRect(0,0,800,420);
+    c.globalCompositeOperation="source-over";const ch=[".",",",";",":","!","?","\"","(",")","-"];c.font="800 22px Nunito,sans-serif";c.fillStyle="rgba(180,255,255,.33)";c.textAlign="center";
+    for(let k=0;k<14;k++)c.fillText(ch[k%10],((k*67-cam*.5)%860+860)%860-30,((T*(.7+k%3*.3)+k*61)%460)-20)}
+  else{for(let k=0;k<30;k++){const x=(((k*53-T*(.3+k%4*.2)-cam*.6)%860)+860)%860-30,y=(k*71)%420+Math.sin(T*.03+k)*8;c.globalAlpha=.4+.5*Math.abs(Math.sin(T*.05+k));c.fillStyle=k%3?"#e5dbff":"#66d9e8";c.fillRect(x,y,2,2)}}
+  c.globalAlpha=1;c.globalCompositeOperation="source-over";c.fillStyle=RG(c,400,210,200,520,[[0,"rgba(0,0,0,0)"],[1,"rgba(0,0,0,.28)"]]);c.fillRect(0,0,800,420);c.restore()}
+function draw(){const cv=$("#cv");if(!cv)return;const c=cv.getContext("2d"),S=STG[G.i],p=G.p,cam=G.cam,bx=W-170;
+  stageSky(c,G.i,S,cam,G.t);
+  for(let l=0;l<2;l++){c.globalAlpha=.3+.2*l;c.fillStyle=S.gd;c.beginPath();c.moveTo(0,420);for(let x=0;x<=800;x+=20)c.lineTo(x,290-l*30-45*Math.sin((x+cam*(.15+.2*l))/(110+l*60)+l*2));c.lineTo(800,420);c.fill()}
+  stageMid(c,G.i,S,cam,G.t);
+  c.globalAlpha=1;c.fillStyle=S.gr;c.fillRect(0,GY,800,80);c.fillStyle=S.gd;c.fillRect(0,GY,800,8);stageGround(c,G.i,S,cam,G.t);
+  c.save();c.translate(-cam,0);
+  for(const f of G.pf){c.fillStyle=S.gd;c.fillRect(f.x,f.y,f.w,16);c.fillStyle=S.gr;c.fillRect(f.x,f.y,f.w,6)}
+  for(const o of G.co)if(!o.got){c.fillStyle="#ffd43b";c.beginPath();c.ellipse(o.x,o.y,8*Math.abs(Math.cos(G.t*.06+o.x)),9,0,0,7);c.fill();c.strokeStyle="#c98a00";c.lineWidth=2;c.stroke()}
+  for(const h of G.hz){if(h.f===2)continue;
+    if(h.k==="spike"){c.fillStyle="#adb5bd";for(let j=0;j<3;j++){c.beginPath();c.moveTo(h.x+j*12,GY);c.lineTo(h.x+j*12+6,h.y);c.lineTo(h.x+j*12+12,GY);c.fill()}}
+    else if(h.k==="drip"){c.fillStyle="#d0bfff";c.beginPath();c.moveTo(h.x,h.y);c.lineTo(h.x+h.w,h.y);c.lineTo(h.x+h.w/2,h.y+h.h);c.fill()}
+    else if(h.k==="lava"){c.fillStyle="#ff6b00";c.fillRect(h.x,GY-8,h.w,12);c.fillStyle="#ffd43b";for(let j=0;j<4;j++){const fx=h.x+8+j*16,fh=10+Math.sin(G.t*.2+j*2)*5;c.beginPath();c.moveTo(fx-6,GY-8);c.lineTo(fx,GY-8-fh);c.lineTo(fx+6,GY-8);c.fill()}}
+    else if(h.k==="zap"){c.fillStyle="#495057";c.fillRect(h.x-4,GY-10,26,10);c.fillRect(h.x,h.y,18,10);c.fillStyle="#868e96";c.fillRect(h.x+6,h.y+10,6,h.h-20);
+      const w=(G.t+h.ph)%140;if(h.on){c.globalCompositeOperation="lighter";c.fillStyle="#66d9e8";c.fillRect(h.x+2,h.y+10,14,h.h-20);c.fillStyle="#fff";c.fillRect(h.x+7,h.y+10,4,h.h-20);c.globalCompositeOperation="source-over"}
+      else if(w>118&&G.t%6<3){c.fillStyle="#ffd43b";c.fillRect(h.x+7,h.y+10,4,h.h-20)}}
+    else if(h.k==="met"){c.save();c.translate(h.x+13,h.y+13);c.globalCompositeOperation="lighter";const g=c.createLinearGradient(0,0,34,-60);g.addColorStop(0,"#ffa94d");g.addColorStop(1,"transparent");c.fillStyle=g;c.beginPath();c.moveTo(-10,-6);c.lineTo(34,-66);c.lineTo(10,-8);c.fill();c.globalCompositeOperation="source-over";c.rotate(G.t*.1);c.fillStyle="#6b4f3a";c.beginPath();c.arc(0,0,14,0,7);c.fill();c.fillStyle="#4a3727";c.beginPath();c.arc(-4,-3,4,0,7);c.arc(5,5,3,0,7);c.fill();c.restore()}
+    else{c.save();c.translate(h.x+14,h.y+14);c.rotate(G.t*-.12);c.fillStyle="#868e96";c.beginPath();c.arc(0,0,15,0,7);c.fill();c.strokeStyle="#495057";c.lineWidth=3;c.beginPath();c.moveTo(-10,-4);c.lineTo(2,2);c.lineTo(8,-8);c.stroke();c.restore()}}
+  for(const e of G.en)if(e.alive){
+    if(e.t===4){c.fillStyle="#74c0fc";c.beginPath();c.ellipse(e.x,e.y+14,22,8,0,0,7);c.fill();c.fillStyle="#da77f2";c.beginPath();c.ellipse(e.x,e.y+9,11,9,0,Math.PI,0);c.fill();c.fillStyle="#ffd43b";for(let j=-1;j<2;j++)c.fillRect(e.x+j*12-2,e.y+13,4,4)}
+    else if(e.t===3){c.fillStyle="#868e96";c.fillRect(e.x-14,e.y+2,28,22);c.fillStyle="#1098ad";c.fillRect(e.x-9,e.y+7,18,8);c.fillStyle="#fff";c.fillRect(e.x-6+Math.sin(G.t*.1)*4,e.y+9,4,4);c.fillStyle="#495057";c.fillRect(e.x-12,e.y+24,8,4);c.fillRect(e.x+4,e.y+24,8,4);c.fillRect(e.x-1,e.y-6,2,8);c.fillStyle="#f03e3e";c.fillRect(e.x-3,e.y-9,6,4)}
+    else if(e.t===1){const w=Math.sin(G.t*.3)*12;c.fillStyle="#343a40";c.beginPath();c.ellipse(e.x,e.y+13,10,10,0,0,7);c.fill();c.beginPath();c.moveTo(e.x-6,e.y+10);c.lineTo(e.x-26,e.y+w);c.lineTo(e.x-8,e.y+20);c.moveTo(e.x+6,e.y+10);c.lineTo(e.x+26,e.y+w);c.lineTo(e.x+8,e.y+20);c.fill();c.fillStyle="#ff6b6b";c.fillRect(e.x-6,e.y+10,4,4);c.fillRect(e.x+2,e.y+10,4,4)}
+    else{c.fillStyle=e.t===2?"#f03e3e":"#37b24d";c.beginPath();c.ellipse(e.x,e.y+16,16,11+Math.sin(G.t*.2)*2,0,Math.PI,0);c.rect(e.x-16,e.y+16,32,8);c.fill();if(e.t===2){c.fillStyle="#ffd43b";c.beginPath();c.moveTo(e.x-6,e.y+6);c.lineTo(e.x,e.y-6+Math.sin(G.t*.3)*3);c.lineTo(e.x+6,e.y+6);c.fill()}c.fillStyle="#fff";c.fillRect(e.x-8,e.y+10,6,6);c.fillRect(e.x+3,e.y+10,6,6);c.fillStyle="#222";c.fillRect(e.x-6,e.y+12,3,3);c.fillRect(e.x+5,e.y+12,3,3)}}
+  for(const e of G.en)if(e.alive)scary(c,e);
+  if((G.mode==="boss"||G.mode==="clear"||p.x>W-900)&&(G.bhp>0||G.fx.some(f=>f.o==="p"))){const by=GY-90+Math.sin(G.t*.05)*8,sh=G.bf>0?(Math.random()-.5)*10:0;c.save();c.translate(bx+sh,by);drawBoss(c,G.i,S);bossFx(c,G.i);c.restore()}
+  c.save();c.translate(p.x+14,p.y+18);if(p.f<0)c.scale(-1,1);if(G.inv>0&&G.t%8<4)c.globalAlpha=.35;
+  drawAv(c,G.av,p.g&&p.vx?Math.sin(G.t*.4)*4:0);c.restore();drawFx(c);c.restore();stageFg(c,G.i,cam,G.t);
+  if(G.hf>0){c.fillStyle="rgba(217,50,44,"+G.hf/90+")";c.fillRect(0,0,800,420)}
+  c.font="800 20px Nunito,sans-serif";c.textBaseline="top";c.fillStyle="#fff";c.strokeStyle="#0006";c.lineWidth=4;
+  const t1="♥".repeat(Math.max(G.hp,0))+"♡".repeat(Math.max(3-G.hp,0)),t2="Skor "+G.score+" · Tahap "+(G.i+1)+": "+S.n;
+  c.strokeText(t1,14,12);c.fillStyle="#ff6b6b";c.fillText(t1,14,12);c.fillStyle="#fff";c.strokeText(t2,14,38);c.fillText(t2,14,38);
+  if(G.mode==="run"){hudE(c);const t3="Musuh: "+Math.min(G.kills,G.qt)+"/"+G.qt+(G.kills>=G.qt?" · gerbang boss terbuka":"");c.strokeText(t3,14,64);c.fillText(t3,14,64);
+    if(G.gm>0){c.textAlign="center";c.strokeText("Gerbang terkunci! Kalahkan musuh dulu",400,210);c.fillText("Gerbang terkunci! Kalahkan musuh dulu",400,210);c.textAlign="left"}}
+  if(G.mode==="boss"||G.mode==="clear"){c.fillStyle="#0007";c.fillRect(440,14,346,26);c.fillStyle="#e03131";c.fillRect(443,17,340*Math.max(G.bhp,0)/S.hp,20);c.fillStyle="#fff";c.font="800 14px Nunito,sans-serif";c.fillText(S.b,450,20)}
+  if(G.ban>0&&G.mode==="run"){c.globalAlpha=Math.min(1,G.ban/40);c.font="700 44px Caveat,cursive";c.textAlign="center";c.strokeText("Tahap "+(G.i+1)+": "+S.n,400,150);c.fillText("Tahap "+(G.i+1)+": "+S.n,400,150);c.font="800 16px Nunito,sans-serif";c.fillText(S.h+" · tembak: X",400,200);c.textAlign="left";c.globalAlpha=1}}
+
+/* ---------- SPOK ---------- */
+const RL={S:"Subjek",P:"Predikat",O:"Objek",Pel:"Pelengkap",K:"Keterangan"},KQ={waktu:"kapan",tempat:"di mana",cara:"bagaimana",tujuan:"untuk apa"};
+// [teks, peran, jenis keterangan]
+const SP=[
+[["Adik","S"],["membaca","P"],["buku cerita","O"],["di perpustakaan","K","tempat"]],
+[["Ibu","S"],["memasak","P"],["nasi goreng","O"],["setiap pagi","K","waktu"]],
+[["Kakak","S"],["menjadi","P"],["juara kelas","Pel"]],
+[["Para siswa","S"],["berlari","P"],["dengan cepat","K","cara"]],
+[["Kemarin","K","waktu"],["ayah","S"],["membeli","P"],["sepeda baru","O"]],
+[["Rumah itu","S"],["sangat besar","P"]],
+[["Ayahku","S"],["seorang dokter","P"]],
+[["Ibu","S"],["membelikan","P"],["adik","O"],["baju baru","Pel"]],
+[["Anak-anak","S"],["bermain","P"],["bola","O"],["di lapangan","K","tempat"],["sore ini","K","waktu"]],
+[["Di taman","K","tempat"],["burung-burung","S"],["berkicau","P"],["dengan merdu","K","cara"]],
+[["Kami","S"],["berlibur","P"],["ke Bali","K","tempat"],["untuk menyegarkan pikiran","K","tujuan"]]];
+const spc=(t,r,k)=>`<span class="sp r-${r}"><span>${t}</span><small>${r==="K"&&k?"Ket. "+k:RL[r]}</small></span>`;
+const row=a=>a.map(x=>spc(x[0],x[1],x[2])).join("");
+const sent=(a,h)=>a.map((x,i)=>{const w=i===h?`<u class="mk">${x[0]}</u>`:x[0];return w+(i===0&&x[1]==="K"&&a.length>1?",":"")}).join(" ")+".";
+const SPX={S:(t,P)=>`Subjek: pelaku atau hal yang dibicarakan, pemilik perbuatan atau keadaan “${P}”.`,
+P:t=>`Predikat: inti kabar tentang subjek. “${t}” menyatakan perbuatan, keadaan, atau jati diri subjek.`,
+O:(t,P)=>`Objek: dikenai perbuatan “${P}” dan langsung mengikuti predikat tanpa kata depan. Bila kalimat dipasifkan, “${t}” naik menjadi subjek.`,
+Pel:(t,P)=>`Pelengkap: melengkapi makna predikat “${P}”, tetapi “${t}” tidak bisa menjadi subjek pada kalimat pasif.`,
+K:(t,P,k)=>`Keterangan${k?" "+k:""}: tambahan informasi${k?" ("+KQ[k]+"?)":""}. Boleh dipindah atau dihilangkan, kalimat tetap utuh.`};
+const SPR=[
+["S","Subjek (S)","Pelaku atau hal yang dibicarakan dalam kalimat.","Siapa atau apa yang melakukan atau mengalami predikat?",["Biasanya kata benda atau frasa benda (adik, para siswa, rumah itu).","Tidak diawali kata depan seperti di, ke, dari, pada, untuk, bagi.","Bisa diperluas dengan “yang”: anak yang rajin."],["Adik","S"],"Awas: “Di sekolah belajar bahasa Indonesia” tidak punya subjek, sebab “di sekolah” adalah keterangan."],
+["P","Predikat (P)","Inti kalimat: apa yang dilakukan atau bagaimana keadaan subjek.","Apa yang dilakukan subjek? Bagaimana subjek? Subjek itu apa?",["Bisa kata kerja (membaca), kata sifat (besar), atau kata benda (dokter).","Bisa diberi kata sedang, sudah, akan, belum, atau diingkari dengan tidak atau bukan.","Kalimat tanpa predikat tidak lengkap."],["membaca","P"],"Tip: temukan predikat lebih dulu, lalu cari subjeknya."],
+["O","Objek (O)","Bagian yang dikenai perbuatan subjek. Hadir setelah predikat kata kerja berawalan me-.","Subjek memV apa atau siapa? (membaca apa? memasak apa?)",["Langsung di belakang predikat, tanpa kata depan.","Bisa menjadi subjek saat kalimat dipasifkan: Adik membaca buku → Buku dibaca adik.","Tidak semua kalimat punya objek."],["buku cerita","O"],"Awas: “Adik membaca di perpustakaan” tidak punya objek. “Di perpustakaan” adalah keterangan."],
+["Pel","Pelengkap (Pel)","Bagian yang melengkapi predikat. Mirip objek, tetapi tidak bisa menjadi subjek kalimat pasif.","Apa yang melengkapi predikat itu? (menjadi apa? berupa apa?)",["Letaknya di belakang predikat (atau di belakang objek).","Kakak menjadi juara kelas → “Juara kelas dijadi kakak” (tidak wajar), jadi itu pelengkap.","Pada “Ibu membelikan adik baju baru”: adik = objek, baju baru = pelengkap."],["juara kelas","Pel"],"Tes cepat: bisa dipasifkan menjadi subjek? Ya = objek. Tidak = pelengkap."],
+["K","Keterangan (K)","Tambahan informasi tentang waktu, tempat, cara, tujuan, atau sebab.","Kapan? Di mana? Ke mana? Bagaimana? Untuk apa? Mengapa?",["Sering diawali kata depan: di, ke, pada, dengan, untuk, karena.","Posisinya bebas: Ibu memasak setiap pagi = Setiap pagi, ibu memasak.","Boleh dihapus, kalimat tetap lengkap."],["setiap pagi","K","waktu"],"Bila keterangan berada di awal kalimat, biasanya diikuti koma."]];
+const PAT=[["S + P","Pola paling sederhana, sudah cukup menjadi kalimat.",5],["S + P (nominal)","Predikat boleh berupa kata benda, bukan hanya kata kerja.",6],["S + P + O","Predikat kata kerja yang butuh objek.",null,[["Ibu","S"],["memasak","P"],["nasi","O"]]],["S + P + Pel","Predikat butuh pelengkap agar maknanya utuh.",2],["S + P + O + Pel","Ada dua bagian setelah predikat: objek dulu, lalu pelengkap.",7],["S + P + K","Keterangan menambah informasi.",3],["S + P + O + K","Pola yang sangat sering dipakai.",0],["K + S + P + O","Keterangan boleh dipindah ke depan (diikuti koma); intinya tetap.",4],["K + S + P + K","Bisa memuat lebih dari satu keterangan.",9]];
+const SPE=[["Kalimat tanpa subjek","Di sekolah mempelajari bahasa Indonesia.","Di sekolah, kami mempelajari bahasa Indonesia.","Bagian yang diawali kata depan (di, ke, dari, pada, bagi, untuk) adalah keterangan, bukan subjek. Tambahkan subjek, misalnya “kami”."],
+["Kalimat tanpa predikat","Anak yang sedang membaca di taman itu.","Anak yang sedang membaca di taman itu adikku.","Kata “yang” membuat seluruh bagian itu hanya menjelaskan subjek. Kalimat masih butuh predikat: “adikku”."],
+["“Adalah” sebelum kata kerja","Adik adalah membaca buku.","Adik membaca buku.","“Adalah” dan “merupakan” hanya menghubungkan subjek dengan kata benda (Adik adalah siswa teladan). Sebelum kata kerja tidak diperlukan."],
+["Anak kalimat berdiri sendiri","Karena hujan deras.","Karena hujan deras, kami tidak jadi pergi.","Karena, jika, ketika, dan meskipun membuka anak kalimat. Ia butuh induk kalimat yang memiliki subjek dan predikat."]];
+let SQ=null;
+function spLearn(){
+  $("#spm").innerHTML=`<h3>1. Kenali lima unsur kalimat</h3><p class="sub">Ketuk tiap unsur untuk membaca penjelasan, ciri, dan contohnya. Warnanya sama di seluruh halaman ini.</p>`+
+  SPR.map((u,i)=>`<details class="rule sr r-${u[0]}" style="--i:${i}"${i?"":" open"}><summary><span class="n">${u[0]}</span>${u[1]}</summary><div class="rb"><p>${u[2]}</p><div class="dt"><b>Pertanyaan kunci</b><p>${u[3]}</p></div><ul>${u[4].map(x=>`<li>${x}</li>`).join("")}</ul><p style="margin-top:.7rem"><span class="eg">Contoh:</span> ${spc(u[5][0],u[5][1],u[5][2])}</p><p class="ex">${u[6]}</p></div></details>`).join("")+
+  `<h3 style="margin-top:1.7rem">2. Cara menemukan SPOK</h3><p class="sub">Ikuti urutan ini untuk kalimat apa pun.</p><ol class="stp"><li><div><b>Cari predikat lebih dulu.</b><br>Cari kata yang menyatakan perbuatan, keadaan, atau jati diri. Ini inti kalimat.</div></li><li><div><b>Cari subjek.</b><br>Tanyakan “siapa atau apa yang melakukan predikat itu?”</div></li><li><div><b>Cari objek atau pelengkap.</b><br>Tanyakan “predikatnya apa atau siapa?” Lalu uji dengan kalimat pasif: bisa jadi subjek = objek, tidak bisa = pelengkap.</div></li><li><div><b>Sisanya keterangan.</b><br>Bagian yang menjawab kapan, di mana, bagaimana, untuk apa, atau mengapa, dan bisa dipindah atau dihapus.</div></li></ol>`+
+  `<h3>3. Penjelajah kalimat</h3><p class="sub">Pilih kalimat dan lihat bagaimana tiap bagiannya dibaca.</p><div class="spl" id="spl">${SP.map((a,i)=>`<button class="spb" data-i="${i}" aria-pressed="${!i}">${i+1}</button>`).join("")}</div><div class="card" id="spo"></div>`+
+  `<h3>4. Pola kalimat</h3><p class="sub">Hanya subjek dan predikat yang wajib ada. Objek, pelengkap, dan keterangan hadir bila dibutuhkan.</p><div class="grid">${PAT.map(p=>`<article class="card"><h3>${p[0]}</h3><p class="ex">${p[1]}</p><div>${row(p[3]||SP[p[2]])}</div><p class="ex" style="margin:0">${sent(p[3]||SP[p[2]])}</p></article>`).join("")}</div>`+
+  `<h3>5. Kesalahan yang sering terjadi</h3><p class="sub">Ketuk untuk melihat perbaikannya.</p>`+SPE.map((e,i)=>`<details class="rule" style="--i:${i}"><summary><span class="n">${i+1}</span>${e[0]}</summary><div class="rb"><div class="vs"><div class="x"><small class="bd">✗ Salah</small><span class="ng">${e[1]}</span></div><div class="y"><small class="gd">✓ Benar</small>${e[2]}</div></div><p>${e[3]}</p></div></details>`).join("")+
+  `<h3 style="margin-top:1.7rem">6. Latihan</h3><div id="spq"></div>`;
+  const ex=i=>{const a=SP[i],P=a.find(x=>x[1]==="P")[0];$("#spo").innerHTML=`<p class="q" style="margin-top:0">${sent(a)}</p><div>${row(a)}</div><p class="ex"><b>Pola:</b> ${a.map(x=>x[1]).join(" + ")}</p><ul class="spe">${a.map(x=>`<li class="r-${x[1]}"><span class="mk">${x[0]}</span> adalah <span class="c">${RL[x[1]]}</span>. ${SPX[x[1]](x[0],P,x[2])}</li>`).join("")}</ul>`};
+  $d.querySelectorAll(".spb").forEach(b=>b.onclick=()=>{$d.querySelectorAll(".spb").forEach(x=>x.setAttribute("aria-pressed",x===b));ex(+b.dataset.i)});
+  ex(0);spQuiz()}
+function spQuiz(){SQ={q:shuf(SP.map((_,i)=>i)).slice(0,8).map(i=>[i,Math.random()*SP[i].length|0]),i:0,ok:0};spDraw()}
+function spDraw(){const box=$("#spq"),n=SQ.q.length;
+  if(SQ.i>=n){box.innerHTML=`<div class="card"><div class="score">${SQ.ok}/${n}</div><p>${SQ.ok>=7?"Hebat! Kamu sudah menguasai SPOK.":SQ.ok>=5?"Bagus! Ulangi sekali lagi dan baca penjelasan setiap soal.":"Tetap semangat! Baca ulang bagian 1 dan 2, lalu coba lagi."}</p><button class="btn" id="spr">Ulangi latihan</button></div>`;$("#spr").onclick=spQuiz;return}
+  const [si,pi]=SQ.q[SQ.i],a=SP[si],t=a[pi],P=a.find(x=>x[1]==="P")[0];
+  box.innerHTML=`<div class="card"><div class="bar"><i style="width:${SQ.i/n*100}%"></i></div><p class="sub" style="margin:0">Soal ${SQ.i+1} dari ${n}</p><p class="q">Bagian yang digarisbawahi pada kalimat ini berfungsi sebagai…<br>${sent(a,pi)}</p><div class="opts">${Object.keys(RL).map(k=>`<button class="opt" data-k="${k}">${RL[k]} (${k})</button>`).join("")}</div><div id="spx"></div></div>`;
+  box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const ok=b.dataset.k===t[1];if(ok)SQ.ok++;
+    box.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.dataset.k===t[1])x.classList.add("ok")});if(!ok)b.classList.add("no");
+    $("#spx").innerHTML=`<div class="xp ${ok?"ok":"no"}"><b>${ok?"Benar. ":"Kurang tepat. "}</b>“${t[0]}” adalah ${RL[t[1]]}. ${SPX[t[1]](t[0],P,t[2])}</div><button class="btn" id="spn">${SQ.i+1<n?"Soal berikutnya":"Lihat skor"}</button>`;
+    $("#spn").onclick=()=>{SQ.i++;spDraw()}})}
+
+/* ---------- SPOK: Game level ---------- */
+const PP=a=>a.find(x=>x[1]==="P")[0],gk=()=>"kb_spk_"+user,gs=()=>{try{return JSON.parse(st.get(gk())||"{}")}catch(e){return{}}};
+const EZ=[[["Adik","S"],["tidur","P"]],[["Burung","S"],["terbang","P"]],[["Bunga itu","S"],["indah","P"]],SP[5],SP[6],[["Ibu","S"],["memasak","P"],["nasi","O"]],[["Ayah","S"],["membaca","P"],["koran","O"]],[["Kakak","S"],["menulis","P"],["surat","O"]]];
+const MD=[SP[0],SP[1],SP[3],SP[10],[["Petani","S"],["menanam","P"],["padi","O"],["di sawah","K","tempat"]],[["Mereka","S"],["bernyanyi","P"],["lagu daerah","O"],["dengan gembira","K","cara"]],[["Nenek","S"],["menyiram","P"],["bunga mawar","O"],["di halaman","K","tempat"]]];
+const HD=[SP[2],SP[4],SP[7],SP[8],SP[9],[["Adikku","S"],["menjadi","P"],["ketua kelas","Pel"],["tahun ini","K","waktu"]],[["Guru","S"],["memberikan","P"],["kami","O"],["tugas","Pel"]],[["Berlarilah","P"],["anak-anak itu","S"],["di lapangan","K","tempat"]],[["Tadi pagi","K","waktu"],["ibu","S"],["membeli","P"],["sayur","O"],["di pasar","K","tempat"]]];
+const MISS=[["Di sekolah belajar bahasa Indonesia.","S","Kata depan “di” menjadikan “di sekolah” keterangan, jadi subjeknya belum ada."],["Kemarin membeli sepeda baru.","S","Siapa yang membeli? Subjek belum ada."],["Anak yang sedang membaca di taman itu.","P","Semua bagian ini hanya subjek yang diperluas dengan “yang”. Predikat belum ada."],["Para siswa di lapangan.","P","Tidak ada kata yang menyatakan apa yang dilakukan para siswa. Predikat belum ada."],["Kami berlibur ke Bali.","L","Ada subjek “kami” dan predikat “berlibur”, jadi sudah lengkap."],["Ayahku seorang dokter.","L","Subjek “ayahku”, predikat “seorang dokter”. Sudah lengkap."]];
+const A5=["S","P","O","K","Pel"];
+const LVS=[
+{k:"gampang",n:"Gampang",ic:"🌱",c:"#40c057",hp:5,pt:10,roles:["S","P","O"],d:"Kalimat pendek: kenali Subjek, Predikat, dan Objek. Ada petunjuk dan 5 nyawa.",st:[{n:"Temukan Subjek",t:"pick",r:"S",pool:EZ,q:5},{n:"Temukan Predikat",t:"pick",r:"P",pool:EZ,q:5},{n:"Beri Label S-P-O",t:"label",pool:EZ,q:6}]},
+{k:"sedang",n:"Sedang",ic:"🔥",c:"#fab005",hp:4,pt:15,roles:["S","P","O","K"],d:"Kalimat lebih panjang dengan Keterangan. Tanpa petunjuk, 4 nyawa.",st:[{n:"Label S-P-O-K",t:"label",pool:MD,q:6},{n:"Susun Kalimat",t:"order",pool:MD,q:5},{n:"Temukan Keterangan",t:"pick",r:"K",pool:MD,q:5}]},
+{k:"sulit",n:"Sulit",ic:"💀",c:"#fa5252",hp:3,pt:20,roles:A5,d:"Ada Pelengkap, kalimat tak lengkap, dan boss campuran. Hanya 3 nyawa.",st:[{n:"Objek atau Pelengkap?",t:"label",only:["O","Pel"],pool:HD.filter(a=>a.some(x=>x[1]==="Pel")),q:6},{n:"Kalimat Rumpang",t:"miss",q:6},{n:"Boss Campuran",t:["label","pick","miss"],pool:HD,q:10}]}];
+const lvOpen=(g,i)=>!i||[0,1,2].every(j=>g[LVS[i-1].k+j]>0),stOpen=(g,i,j)=>lvOpen(g,i)&&(!j||g[LVS[i].k+(j-1)]>0);
+let GM=null;
+const rnd=a=>a[Math.random()*a.length|0];
+function gMap(){const g=gs(),tot=LVS.reduce((n,L)=>n+L.st.reduce((m,_,j)=>m+(g[L.k+j]||0),0),0);
+  $("#spm").innerHTML=`<p class="sub">Pilih level, lalu selesaikan stage satu per satu. Selesaikan semua stage untuk membuka level berikutnya. ⭐ ${tot}/27</p>`+LVS.map((L,i)=>`<section class="lv" style="--lc:${L.c}"><header><span class="ic">${L.ic}</span><div><h3>${L.n}</h3><p>${L.d}</p></div>${lvOpen(g,i)?"":"<span>🔒</span>"}</header><div class="stg">${L.st.map((S,j)=>{const n=g[L.k+j]||0;return `<button class="sn" data-l="${i}" data-s="${j}"${stOpen(g,i,j)?"":" disabled"}><b>${j+1}</b><span>${S.n}</span><em>${"★".repeat(n)+"☆".repeat(3-n)}</em></button>`}).join("")}</div></section>`).join("");
+  $d.querySelectorAll(".sn").forEach(b=>b.onclick=()=>gPlay(+b.dataset.l,+b.dataset.s))}
+function mkQ(L,S,u){const t=Array.isArray(S.t)?rnd(S.t):S.t,
+  pk=f=>{const l=S.pool.filter(f),m=l.filter(x=>!u.has(x)),a=rnd(m.length?m:l);u.add(a);return a};
+  if(t==="miss"){const m=MISS.filter(x=>!u.has(x)),it=rnd(m.length?m:MISS);u.add(it);return{h:`Periksa kalimat ini:<br><b>${it[0]}</b>`,o:[["S","Subjek belum ada"],["P","Predikat belum ada"],["L","Sudah lengkap"]],a:it[1],x:it[2]}}
+  if(t==="order"){const a=pk(()=>1);return{h:`Susun bagian ini menjadi kalimat yang benar. Pola: <b>${a.map(x=>x[1]).join(" + ")}</b>`,ord:a,ix:shuf(a.map((_,i)=>i)),x:"Urutan benar: "+sent(a)}}
+  if(t==="pick"){const r=S.r||rnd(L.roles),a=pk(s=>s.filter(x=>x[1]===r).length===1),i=a.findIndex(x=>x[1]===r);return{h:`Ketuk bagian yang menjadi <b class="c r-${r}">${RL[r]}</b>:`,o:a.map((x,j)=>[j,x[0]]),a:i,r:a,x:`“${a[i][0]}” adalah ${RL[r]}. `+SPX[r](a[i][0],PP(a),a[i][2]),hint:SPR.find(u=>u[0]===r)[3]}}
+  const R=S.only||L.roles,a=pk(s=>s.some(x=>R.includes(x[1]))),i=rnd(a.map((_,j)=>j).filter(j=>R.includes(a[j][1]))),r=a[i][1];
+  return{h:`Bagian yang digarisbawahi berfungsi sebagai…<br>${sent(a,i)}`,o:L.roles.map(k=>[k,RL[k]+" ("+k+")"]),a:r,r:a,x:`“${a[i][0]}” adalah ${RL[r]}. `+SPX[r](a[i][0],PP(a),a[i][2]),hint:"S = siapa/apa yang melakukan? P = apa yang dilakukan? O = dikenai apa?"}}
+function gPlay(li,si){const L=LVS[li],S=L.st[si],u=new Set();GM={li,si,hp:L.hp,i:0,sc:0,ok:0,st:0,q:Array.from({length:S.q},()=>mkQ(L,S,u))};gQ()}
+const hearts=()=>{const L=LVS[GM.li];return "❤️".repeat(GM.hp)+"🖤".repeat(L.hp-GM.hp)};
+function gQ(){const L=LVS[GM.li],S=L.st[GM.si],q=GM.q[GM.i],n=GM.q.length;
+  $("#spm").innerHTML=`<div style="--lc:${L.c}"><div class="gh"><button class="btn alt" id="gb">← Peta</button><span>${L.ic} ${L.n} · ${S.n}</span><span id="ghp">${hearts()}</span><span>⭐ <span id="gsc">${GM.sc}</span></span></div><div class="gq card"><div class="bar"><i style="width:${GM.i/n*100}%"></i></div><p class="sub" style="margin:0">Soal ${GM.i+1} dari ${n}</p><p class="q">${q.h}</p>${L.k==="gampang"&&q.hint?`<div class="dt"><b>Petunjuk</b><p>${q.hint}</p></div>`:""}${q.ord?`<div class="tray" id="gt"></div><div class="opts" id="go">${q.ix.map(i=>`<button class="opt" data-v="${i}">${q.ord[i][0]}</button>`).join("")}</div>`:`<div class="opts" id="go">${q.o.map(o=>`<button class="opt" data-v="${o[0]}">${o[1]}</button>`).join("")}</div>`}<div id="gx"></div></div></div>`;
+  $("#gb").onclick=gMap;
+  if(q.ord){let k=0;$d.querySelectorAll("#go .opt").forEach(b=>b.onclick=()=>{const i=+b.dataset.v;if(i!==k){b.classList.add("no");return gAns(0,q)}b.disabled=true;$("#gt").innerHTML+=spc(q.ord[i][0],q.ord[i][1],q.ord[i][2]);if(++k===q.ord.length)gAns(1,q)})}
+  else $d.querySelectorAll("#go .opt").forEach(b=>b.onclick=()=>{const ok=String(b.dataset.v)===String(q.a);b.classList.add(ok?"ok":"no");if(!ok){const c=[...$d.querySelectorAll("#go .opt")].find(x=>x.dataset.v==q.a);if(c)c.classList.add("ok")}gAns(ok,q)})}
+function gAns(ok,q){const L=LVS[GM.li];if(ok){GM.ok++;GM.st++;GM.sc+=L.pt+(GM.st>=3?5:0)}else{GM.hp--;GM.st=0}
+  $d.querySelectorAll("#go .opt").forEach(b=>b.disabled=true);$("#ghp").textContent=hearts();$("#gsc").textContent=GM.sc;
+  const end=GM.hp<=0||GM.i+1>=GM.q.length;
+  $("#gx").innerHTML=`<div class="xp ${ok?"ok":"no"}"><b>${ok?"Benar! ":"Kurang tepat. "}</b>${q.x}</div>${q.r?`<p>${row(q.r)}</p>`:""}<button class="btn" id="gn">${end?"Lihat hasil":"Lanjut"}</button>`;
+  $("#gn").onclick=()=>{if(end)gEnd();else{GM.i++;gQ()}}}
+function gEnd(){const L=LVS[GM.li],won=GM.hp>0,star=GM.hp===L.hp?3:GM.hp*2>=L.hp?2:1,k=L.k+GM.si,last=GM.si===L.st.length-1;
+  if(won){const g=gs();if((g[k]||0)<star){g[k]=star;st.set(gk(),JSON.stringify(g))}}
+  $("#spm").innerHTML=`<div class="gq card" style="--lc:${L.c};text-align:center"><div class="score">${won?"★".repeat(star)+"☆".repeat(3-star):"💔"}</div><h3>${won?"Stage selesai!":"Nyawa habis"}</h3><p>Benar ${GM.ok} dari ${GM.q.length} · Poin ${GM.sc}${won&&last?(GM.li<2?"<br>Level berikutnya terbuka!":"<br>Kamu menamatkan semua level!"):""}</p><button class="btn" id="g1">${won&&!last?"Stage berikutnya":"Ulangi stage"}</button> <button class="btn alt" id="g2">Peta level</button></div>`;
+  $("#g1").onclick=()=>gPlay(GM.li,won&&!last?GM.si+1:GM.si);$("#g2").onclick=gMap}
+let SM="b";
+function spok(){$("#view").innerHTML=hero("spok")+`<div class="seg"><button data-m="b">📘 Belajar</button><button data-m="g">🎮 Main</button></div><div id="spm"></div>`;  const go=m=>{SM=m;$d.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m));m==="b"?spLearn():gMap()};
+  $d.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>go(b.dataset.m));go(SM)}
+
+/* ---------- Peringkat ---------- */
+function rank(){
+  $("#view").innerHTML=`<h2>Peringkat</h2><p class="sub">Skor terbaik dari Petualangan Aksara. Kalahkan boss dan kumpulkan koin untuk menyalip pemain lain.</p><div class="card" id="me"></div><div class="card tbl"><table><thead><tr><th>#</th><th>Nama</th><th>Skor</th><th>Boss</th></tr></thead><tbody id="lb"></tbody></table></div><p class="sub" id="src"></p>`;
+  const mine=sid(user);
+  const draw=(rows,shared)=>{rows.sort((a,b)=>b.points-a.points);const i=rows.findIndex(r=>r.id===mine);
+    $("#me").innerHTML=`<h3>${esc(nm)}</h3><p style="margin:.2rem 0 0">Skor terbaik ${pts()} · level ${lvl(pts())}<br>${i>=0?`Peringkat kamu: <b>#${i+1}</b> dari ${rows.length} pemain`:"Selesaikan satu petualangan agar masuk 20 besar."}</p>`;
+    $("#lb").innerHTML=rows.slice(0,20).map((r,j)=>`<tr class="${r.id===mine?"me":""}"><td>${j+1}</td><td>${esc(r.name||"Anonim")}</td><td>${+r.points||0}</td><td>${+r.rounds||0}</td></tr>`).join("")||"<tr><td colspan='4'>Belum ada pemain.</td></tr>";
+    $("#src").textContent=shared?"Peringkat bersama semua pemain, diperbarui langsung.":"Peringkat ini berisi akun yang terdaftar di peramban ini. Untuk bersaing dengan pemain di perangkat lain, situs perlu dihosting dengan server skor."};
+  const local=()=>Object.entries(users()).map(([k,v])=>({id:sid(k),name:v.n,points:+st.get("kb_pts_"+k)||0,rounds:+st.get("kb_rnd_"+k)||0}));
+  if(DB){try{unsub=DB.collection("scores").orderBy("points","desc").limit(20).onSnapshot(s=>draw(s.docs.map(d=>({id:d.id,...d.data()})),true),()=>draw(local(),false))}catch(e){draw(local(),false)}}else draw(local(),false)}
+
+/* ---------- Login ---------- */
+let mode="in";
+function setMode(m){mode=m;$("#t-in").setAttribute("aria-selected",m==="in");$("#t-up").setAttribute("aria-selected",m==="up");$("#go").textContent=m==="in"?"Masuk":"Buat akun";$("#msg").textContent="";$("#p").autocomplete=m==="in"?"current-password":"new-password"}
+$("#t-in").onclick=()=>setMode("in");$("#t-up").onclick=()=>setMode("up");
+async function submit(){
+  const n=$("#u").value.trim(),p=$("#p").value,m=$("#msg"),us=users();
+  if(n.length<3)return m.textContent="Nama pengguna minimal 3 karakter.";
+  if(p.length<6)return m.textContent="Kata sandi minimal 6 karakter.";
+  const h=await hash(p),key=n.toLowerCase();
+  if(mode==="up"){if(us[key])return m.textContent="Nama itu sudah dipakai. Pilih nama lain atau masuk.";us[key]={n,h};st.set("kb_users",JSON.stringify(us))}
+  else if(!us[key]||us[key].h!==h)return m.textContent="Nama pengguna atau kata sandi salah. Belum punya akun? Pilih Daftar.";
+  st.set("kb_session",key);enter(us[key].n,key)}
+$("#go").onclick=submit;$("#p").onkeydown=e=>{if(e.key==="Enter")submit()};
+function enter(name,key){user=key;nm=name;$("#auth").classList.add("hide");$("#app").classList.remove("hide");$("#hi").textContent="Halo, "+name+". Mau belajar apa hari ini?";$("#p").value="";chip();sync();if(st.get("kb_av_"+key)===null)cur="avatar";nav();show();drawHav()}
+$("#hav").onclick=()=>{cur="avatar";nav();show()};
+$("#out").onclick=()=>{st.del("kb_session");user=null;if(unsub){unsub();unsub=null}$("#app").classList.add("hide");$("#auth").classList.remove("hide");setMode("in")};
+(function(){const s=st.get("kb_session"),us=users();if(s&&us[s])enter(us[s].n,s)})();
+</script>
+</body>
+</html>
